@@ -8,91 +8,16 @@ const TERMS_VERSION = "2026-11-25"; // Keep in sync with supabase/schema.sql and
 const supabaseReady = !!(window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_"));
 const sb = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-/* ---------- Catalogue data (sample listings) ---------- */
+/* ---------- Real marketplace catalogue ---------- */
 const CATS = [
-  { id: "study", name: "Study Materials", emoji: "✏️", c: "#5b5bd6", t: "#eceeff", blurb: "Notes, stationery, calculators",
-    desc: "Academic essentials for classes, assignments and exam prep.",
-    subs: [{ name: "Calculators", emoji: "🧮" }, { name: "Notes & stationery", emoji: "📝" }, { name: "Study accessories", emoji: "📐" }] },
-  { id: "books", name: "Books & Copies", emoji: "📚", c: "#d9822b", t: "#fff1e0", blurb: "Textbooks, notebooks, novels",
-    desc: "Borrow textbooks, notebooks and reading material for the time you need.",
-    subs: [{ name: "Textbooks", emoji: "📘" }, { name: "Notebooks & copies", emoji: "📓" }, { name: "Novels", emoji: "📖" }] },
-  { id: "lab", name: "Lab Essentials", emoji: "🥼", c: "#12957a", t: "#e3f6f0", blurb: "Lab coats, practical items",
-    desc: "Practical essentials for your lab sessions. Check campus rules before booking.",
-    subs: [{ name: "Lab coats", emoji: "🥼" }, { name: "Glassware", emoji: "🧪" }, { name: "Safety items", emoji: "🥽" }] },
-  { id: "indoor", name: "Indoor Games", emoji: "♟️", c: "#b83d93", t: "#fbe8f4", blurb: "Chess, carrom, board games",
-    desc: "Game night essentials to enjoy with friends in your hostel or common room.",
-    subs: [{ name: "Board games", emoji: "🎲" }, { name: "Chess & carrom", emoji: "♟️" }, { name: "Indoor sports", emoji: "🏓" }] },
-  { id: "outdoor", name: "Outdoor Sports", emoji: "🏸", c: "#2f9444", t: "#e6f5e8", blurb: "Rackets, balls, sports gear",
-    desc: "Sports gear for practice, play and friendly campus matches.",
-    subs: [{ name: "Rackets", emoji: "🏸" }, { name: "Balls", emoji: "⚽" }, { name: "Sports accessories", emoji: "🧘" }] },
-  { id: "kitchen", name: "Utensils & Kitchen", emoji: "🍳", c: "#df5a2f", t: "#ffece4", blurb: "Kettle, lunch box, cookware",
-    desc: "Everyday kitchen and dining essentials for temporary use.",
-    subs: [{ name: "Cookware", emoji: "🍳" }, { name: "Flasks & bottles", emoji: "🥣" }, { name: "Dining", emoji: "🍽️" }] }
+{id:"study",name:"Study Materials",emoji:"✏️",c:"#6757d9",t:"#eeeaff",blurb:"Notes, stationery, calculators",desc:"Academic essentials for classes, assignments and exam prep.",subs:[{name:"Calculators",emoji:"🧮"},{name:"Notes & stationery",emoji:"📝"},{name:"Study accessories",emoji:"📐"}]},
+{id:"books",name:"Books & Copies",emoji:"📚",c:"#e08a37",t:"#fff0df",blurb:"Textbooks, notebooks, novels",desc:"Borrow textbooks, notebooks and reading material for the time you need.",subs:[{name:"Textbooks",emoji:"📘"},{name:"Notebooks & copies",emoji:"📓"},{name:"Novels",emoji:"📖"}]},
+{id:"lab",name:"Lab Essentials",emoji:"🥼",c:"#159b83",t:"#e2f7f0",blurb:"Lab coats, practical items",desc:"Practical essentials for your lab sessions. Check campus rules before booking.",subs:[{name:"Lab coats",emoji:"🥼"},{name:"Glassware",emoji:"🧪"},{name:"Safety items",emoji:"🥽"}]},
+{id:"indoor",name:"Indoor Games",emoji:"♟️",c:"#c34d9a",t:"#fbe8f5",blurb:"Chess, carrom, board games",desc:"Game night essentials to enjoy with friends in your hostel or common room.",subs:[{name:"Board games",emoji:"🎲"},{name:"Chess & carrom",emoji:"♟️"},{name:"Indoor sports",emoji:"🏓"}]},
+{id:"outdoor",name:"Outdoor Sports",emoji:"🏸",c:"#329b55",t:"#e8f7eb",blurb:"Rackets, balls, sports gear",desc:"Sports gear for practice, play and friendly campus matches.",subs:[{name:"Rackets",emoji:"🏸"},{name:"Balls",emoji:"⚽"},{name:"Sports accessories",emoji:"🧘"}]},
+{id:"kitchen",name:"Utensils & Kitchen",emoji:"🍳",c:"#df633e",t:"#fff0e8",blurb:"Kettle, lunch box, cookware",desc:"Everyday kitchen and dining essentials for temporary use.",subs:[{name:"Cookware",emoji:"🍳"},{name:"Flasks & bottles",emoji:"🥣"},{name:"Dining",emoji:"🍽️"}]}
 ];
-
-// [subcategory, title, emoji, price per day (₹), condition, description]
-const RAW = {
-  study: [
-    ["Calculators", "Scientific calculator", "🧮", 25, "Good condition", "Handy scientific calculator for exams, labs and daily assignments."],
-    ["Calculators", "Programmable calculator", "🔢", 30, "Very good", "Programmable model for engineering and maths courses. Check your exam rules before using it in a test."],
-    ["Notes & stationery", "Class notes bundle", "📝", 10, "Good condition", "Neatly organised class notes covering core topics, useful for revision before tests."],
-    ["Notes & stationery", "Highlighter & pen pack", "🖍️", 6, "Like new", "Highlighters and pens for revision sessions and group study."],
-    ["Study accessories", "Geometry box", "📐", 8, "Very good", "Compass, divider, protractor and set squares together in one box."],
-    ["Study accessories", "Whiteboard markers set", "🖊️", 12, "Good condition", "Assorted markers for group study and whiteboard practice."],
-    ["Study accessories", "Drawing board", "📋", 20, "Good condition", "Smooth drawing board for engineering graphics and sketching."]
-  ],
-  books: [
-    ["Textbooks", "Engineering Mathematics", "📘", 15, "Very good", "Core engineering mathematics textbook with solved examples and practice problems."],
-    ["Textbooks", "Java Programming Book", "📗", 18, "Good condition", "Beginner-friendly Java programming textbook with exercises."],
-    ["Textbooks", "Engineering Physics", "📙", 15, "Good condition", "Physics textbook for first-year engineering courses."],
-    ["Notebooks & copies", "Notebook bundle", "📓", 12, "Good condition", "A set of notebooks with plenty of blank pages for class and practicals."],
-    ["Notebooks & copies", "Lab record copy", "📒", 8, "Like new", "Ready-to-use record copy for lab practicals."],
-    ["Novels", "Campus novel collection", "📚", 10, "Like new", "A mix of popular novels to read between classes."],
-    ["Novels", "Self-help classics", "📖", 8, "Good condition", "A few well-loved self-improvement reads for your downtime."]
-  ],
-  lab: [
-    ["Lab coats", "Lab coat — size M", "🥼", 20, "Clean & washed", "Washed and ready-to-wear lab coat in size M."],
-    ["Lab coats", "Lab coat — size L", "🥼", 20, "Clean & washed", "Washed and ready-to-wear lab coat in size L."],
-    ["Lab coats", "Lab apron — size L", "🧥", 18, "Clean & washed", "Lab apron in size L for practical sessions."],
-    ["Glassware", "Beaker set", "🧪", 18, "Good condition", "Set of beakers for chemistry practicals. Handle with care."],
-    ["Glassware", "Test tube rack", "🧫", 12, "Good condition", "Sturdy rack for holding test tubes during experiments."],
-    ["Safety items", "Safety goggles", "🥽", 10, "Good condition", "Clear safety goggles for chemistry and workshop sessions."],
-    ["Safety items", "Lab gloves pack", "🧤", 8, "New, sealed", "Disposable gloves pack for practicals."]
-  ],
-  indoor: [
-    ["Board games", "Ludo & board game pack", "🎲", 8, "Very good", "Ludo and other classic board games in one pack."],
-    ["Board games", "Playing cards deck", "🃏", 5, "Good condition", "Complete deck of playing cards for hostel game nights."],
-    ["Board games", "Trade & property board game", "💰", 15, "Very good", "A classic property-trading board game for 2–6 players."],
-    ["Chess & carrom", "Chess set", "♟️", 10, "Good condition", "Full chess set with board and all pieces."],
-    ["Chess & carrom", "Carrom board", "🪙", 40, "Good condition", "Carrom board with coins and striker."],
-    ["Indoor sports", "Table tennis bats", "🏓", 20, "Good condition", "Pair of table tennis bats with balls."],
-    ["Indoor sports", "Dart board", "🎯", 18, "Good condition", "Dart board with darts for the common room."]
-  ],
-  outdoor: [
-    ["Rackets", "Badminton racket", "🏸", 30, "Good condition", "Lightweight badminton racket, ready for the court."],
-    ["Rackets", "Tennis racket", "🎾", 35, "Good condition", "Tennis racket for practice and friendly matches."],
-    ["Balls", "Football", "⚽", 20, "Used · usable", "Football in usable condition for kick-abouts on the ground."],
-    ["Balls", "Basketball", "🏀", 25, "Good condition", "Basketball with good grip for the campus court."],
-    ["Balls", "Cricket ball set", "🏏", 15, "Good condition", "Set of cricket balls for net practice."],
-    ["Sports accessories", "Skipping rope", "〰️", 8, "Very good", "Adjustable skipping rope for fitness and warm-ups."],
-    ["Sports accessories", "Shuttlecock tube", "🏸", 10, "New, sealed", "Tube of shuttlecocks for badminton."],
-    ["Sports accessories", "Yoga mat", "🧘", 15, "Clean", "Non-slip yoga mat for stretching and workouts."]
-  ],
-  kitchen: [
-    ["Cookware", "Electric kettle", "🫖", 35, "Working condition", "Electric kettle for tea, noodles and quick hostel meals."],
-    ["Cookware", "Frying pan", "🍳", 20, "Good condition", "Non-stick frying pan for everyday cooking."],
-    ["Cookware", "Induction cooktop", "♨️", 50, "Working condition", "Portable induction cooktop. Use only with induction-safe cookware."],
-    ["Flasks & bottles", "Lunch box & flask", "🥣", 15, "Clean", "Lunch box with flask for carrying meals to class."],
-    ["Flasks & bottles", "Steel water bottle", "🍶", 8, "Clean", "Durable steel bottle that keeps your water fresh."],
-    ["Dining", "Steel plate & bowl set", "🍽️", 12, "Clean", "Steel plate and bowl set for hostel dining."],
-    ["Dining", "Cutlery set", "🥄", 8, "Clean", "Spoons, forks and knives for a small group."]
-  ]
-};
-
 const ITEMS = [];
-CATS.forEach(c => (RAW[c.id] || []).forEach((r, i) =>
-  ITEMS.push({ id: c.id + "-" + (i + 1), cat: c.id, sub: r[0], title: r[1], emoji: r[2], price: r[3], cond: r[4], desc: r[5] })));
-
 /* ---------- Helpers ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
@@ -124,7 +49,7 @@ function closeModal() { $("overlay").classList.add("hidden"); $("modalBody").inn
 function card(it) {
   const c = catOf(it);
   return `<a class="product" href="#/i/${encodeURIComponent(it.id)}" style="--c:${c.c};--t:${c.t}" aria-label="View details: ${esc(it.title)}">` +
-    `<div class="product-art">${it.image_url ? `<img class="product-photo" src="${esc(it.image_url)}" alt="${esc(it.title)}" loading="lazy">` : `<span class="emoji" aria-hidden="true">${esc(it.emoji)}</span>`}<span class="condition">${esc(it.cond)}</span><span class="listing-kind">${it.live ? (it.owner_id ? "Member listing" : "Community listing") : "Demo item"}</span></div>` +
+    `<div class="product-art">${it.image_url ? `<img class="product-photo" src="${esc(it.image_url)}" alt="${esc(it.title)}" loading="lazy">` : `<span class="emoji" aria-hidden="true">${esc(it.emoji)}</span>`}<span class="condition">${esc(it.cond)}</span><span class="listing-kind">Student listing</span></div>` +
     `<div class="product-info"><small>${esc(it.sub)}</small><h3>${esc(it.title)}</h3><div class="location">⌖ ${esc(it.address || "Campus pickup")}</div>` +
     `<div class="product-bottom"><span class="price">${money(it.price)}<small> / day</small></span><span class="details">View details →</span></div></div></a>`;
 }
@@ -132,18 +57,17 @@ function card(it) {
 /* ---------- Home ---------- */
 function renderHome() {
   $("categoryGrid").innerHTML = CATS.map(c => {
-    const n = ITEMS.filter(i => i.cat === c.id).length;
+    const n = ITEMS.filter(i => i.cat === c.id && i.live && i.owner_id).length;
     return `<a class="category-card" href="#/c/${c.id}" style="--c:${c.c};--t:${c.t}">` +
       `<span class="cat-emoji" aria-hidden="true">${c.emoji}</span>` +
       `<span class="cat-text"><b>${esc(c.name)}</b><small>${esc(c.blurb)}</small>` +
       `<em>${c.subs.length} subcategories · ${n} items</em></span><i aria-hidden="true">→</i></a>`;
   }).join("");
-  const liveItems = ITEMS.filter(i => i.live);
-  const liveFirst = liveItems.slice(0, 4);
-  $("listingStatus").textContent = liveItems.length ? `${liveItems.length} live student listing${liveItems.length === 1 ? "" : "s"} · Demo items labelled` : "Demo catalogue · Be the first to list";
-  $("featuredDesc").textContent = liveItems.length ? "Real community listings appear first. Demo examples are labelled." : "Explore sample items while the campus community adds its first listings.";
-  const sampleFill = CATS.map(c => ITEMS.find(i => i.cat === c.id)).filter(Boolean);
-  $("featuredGrid").innerHTML = [...liveFirst, ...sampleFill.filter(i => !liveFirst.some(x => x.id === i.id))].slice(0, 4).map(card).join("");
+  const liveItems = ITEMS.filter(i => i.live && i.owner_id);
+  const liveFirst = liveItems.slice(0, 8);
+  $("listingStatus").textContent = liveItems.length ? `${liveItems.length} approved student listing${liveItems.length === 1 ? "" : "s"}` : "No listings yet · Be the first to share";
+  $("featuredDesc").textContent = liveItems.length ? "Real listings from the student community. Contact owners after they accept your request." : "The marketplace is ready for its first student listings. Sign in and share something useful.";
+  $("featuredGrid").innerHTML = liveFirst.length ? liveFirst.map(card).join("") : '<div class="market-empty"><span class="market-empty-icon">✦</span><h3>Your campus marketplace starts here.</h3><p>No approved listings yet. Add the first real item and help your community get started.</p><button class="primary" type="button" onclick="document.getElementById(\'listTop\').click()">List the first item</button></div>';
   $("footCats").innerHTML = CATS.map(c => `<a href="#/c/${c.id}">${esc(c.name)}</a>`).join("");
 }
 
@@ -188,7 +112,7 @@ function openSearch(q) {
 
 function renderGrid() {
   const q = $("search").value.trim().toLowerCase(), sort = $("sort").value;
-  let list = state.search ? ITEMS.slice() : ITEMS.filter(i => i.cat === state.cat.id && (!state.sub || i.sub === state.sub.name));
+  let list = (state.search ? ITEMS.slice() : ITEMS.filter(i => i.cat === state.cat.id && (!state.sub || i.sub === state.sub.name))).filter(i => i.live && i.owner_id);
   const minPrice = Number($("minPrice").value || 0);
   const maxPrice = Number($("maxPrice").value || Infinity);
   if (q) list = list.filter(i => (i.title + " " + i.sub + " " + catOf(i).name + " " + i.desc + " " + i.cond + " " + (i.address || "")).toLowerCase().includes(q));
@@ -197,8 +121,8 @@ function renderGrid() {
   else if (sort === "low") list.sort((a, b) => a.price - b.price);
   else if (sort === "high") list.sort((a, b) => b.price - a.price);
   else if (sort === "newest") list.sort((a, b) => Number(!!b.live) - Number(!!a.live) || new Date(b.created_at || 0) - new Date(a.created_at || 0));
-  const liveCount = list.filter(i => i.live).length;
-  $("resultCount").textContent = `${list.length} item${list.length === 1 ? "" : "s"} · ${liveCount} live ${liveCount === 1 ? "listing" : "listings"}`;
+  const liveCount = list.length;
+  $("resultCount").textContent = `${list.length} real ${list.length === 1 ? "listing" : "listings"}`;
   $("products").innerHTML = list.map(card).join("");
   $("empty").classList.toggle("hidden", list.length > 0);
   $("clearFilters").classList.toggle("hidden", !q && !minPrice && maxPrice === Infinity);
@@ -771,11 +695,11 @@ $("listTop").onclick = listItem;
 /* ---------- Live listings from Supabase (merged into the browse pages) ---------- */
 let liveListingsLoaded = false;
 async function loadLive() {
-  if (!sb) { liveListingsLoaded = true; return; }
+  if (!sb) { liveListingsLoaded = true; renderHome(); return; }
   let rows, error;
   try { ({ data: rows, error } = await sb.from("listings").select("id,owner_id,title,category,subcategory,price_per_day,condition,description,image_url,pickup_area,available_from,available_to,created_at").order("created_at", { ascending: false }).limit(200)); }
   catch (e) { console.error("Utileo: unable to load listings", e); liveListingsLoaded = true; soft = true; try { route(); } finally { soft = false; } return; }
-  if (error || !rows) { if (error) console.error("Utileo: listings query failed", error); liveListingsLoaded = true; soft = true; try { route(); } finally { soft = false; } return; }
+  if (error || !rows) { if (error) console.error("Utileo: listings query failed", error); liveListingsLoaded = true; soft = true; try { renderHome(); route(); } finally { soft = false; } return; }
   for (let i = ITEMS.length - 1; i >= 0; i--) if (ITEMS[i].live) ITEMS.splice(i, 1);
   rows.forEach(r => {
     const cat = CATS.find(c => c.name === r.category);
