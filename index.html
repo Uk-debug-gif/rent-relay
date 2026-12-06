@@ -14,7 +14,7 @@
 <meta property="og:title" content="Utileo — Campus rentals, made simple">
 <meta property="og:description" content="Find useful things shared by students around your campus. Rent for the days you need.">
 <meta name="robots" content="index,follow">
-<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -22,7 +22,7 @@
 
 <header class="site-header">
   <div class="header-in">
-    <a class="logo" href="#">U<span>T</span> utileo</a>
+    <a class="logo" href="#" aria-label="Utileo home"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7357e8"/><stop offset="1" stop-color="#17b99a"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="15" fill="url(#brandGrad)"/><path d="M13 15v12c0 6 4 10 11 10s11-4 11-10V15h-7v12c0 3-1 5-4 5s-4-2-4-5V15z" fill="#fff"/><circle cx="35" cy="12" r="4" fill="#ffd36b"/></svg><span class="logo-word">utileo</span></a>
     <nav id="mainNav" aria-label="Main">
       <a href="#explore">Explore</a>
       <a href="#how">How it works</a>
@@ -50,8 +50,8 @@
     <section class="hero">
       <div>
         <span class="eyebrow">THE CAMPUS RENTAL MARKETPLACE</span>
-        <h1>Need it for a while?<br><em>Rent it nearby.</em></h1>
-        <p>Discover useful things listed by the campus community. Check the details and estimate the cost before arranging anything offline.</p>
+        <h1>Need it for a while?<br><em>Find it. Share it. Love it.</em></h1>
+        <p>Find useful things shared by students around you. Browse real listings, compare details and send a request to the owner.</p>
         <form class="hero-search" id="heroSearch" role="search">
           <input id="heroQuery" type="search" placeholder="Search calculators, lab coats, chess…" aria-label="Search items">
           <button class="primary" type="submit">Search</button>
@@ -64,7 +64,7 @@
       </div>
       <div class="hero-art">
         <div class="hero-circle"></div>
-        <div class="hero-product"><span>📚</span><b>Useful things, shared.</b><small>Find your next campus essential</small></div>
+        <div class="hero-product"><span>📚</span><b>Good things go further.</b><small>Made for campus life</small></div>
         <div class="float-tag tag1">🥼 Lab essentials</div>
         <div class="float-tag tag2">🏸 Sports gear</div>
       </div>
@@ -74,7 +74,7 @@
       <div class="wrap">
         <div class="section-head">
           <div><span class="eyebrow">BROWSE BY CATEGORY</span><h2>Explore what you need.</h2><p>Pick a category, then narrow down by subcategory.</p></div>
-          <span class="sample">Sample listings · Demo campus</span>
+          <span class="sample">Real student listings</span>
         </div>
         <div class="category-grid" id="categoryGrid"></div>
       </div>
@@ -83,7 +83,7 @@
     <section class="featured" id="featured">
       <div class="wrap">
         <div class="section-head">
-          <div><span class="eyebrow">CAMPUS MARKETPLACE</span><h2>Fresh on campus.</h2><p id="featuredDesc">Browse sample items or add the first real community listing.</p></div><span class="sample" id="listingStatus">Demo catalogue · Be the first to list</span>
+          <div><span class="eyebrow">CAMPUS MARKETPLACE</span><h2>Fresh on campus.</h2><p id="featuredDesc">Approved student listings, shared by your campus community.</p></div><span class="sample" id="listingStatus">No listings yet · Be the first to share</span>
         </div>
         <div class="products" id="featuredGrid"></div>
       </div>
@@ -110,7 +110,7 @@
       <ol class="guide-list"><li><b>Read the listing</b><span>Check item details, condition, price per day and pickup arrangements.</span></li><li><b>Agree on dates</b><span>Confirm the start date, rental duration, return date and total amount with the owner.</span></li><li><b>Inspect together</b><span>Check the item at handover and record any existing marks or issues.</span></li><li><b>Return responsibly</b><span>Return it on time in the agreed condition and keep a record of the handover.</span></li></ol>
     </div></section>
     <section class="faq" id="faq"><div class="wrap"><span class="eyebrow">GOOD TO KNOW</span><h2>Frequently asked questions.</h2>
-      <details><summary>Are items currently available for real rental?</summary><p>The catalogue includes clearly labelled demo examples and any live community listings submitted by users. A listing is not verified and availability is not confirmed.</p></details>
+      <details><summary>Are items currently available for real rental?</summary><p>Only approved student-submitted listings appear in the marketplace. Check item details and confirm availability with the owner before arranging a handover.</p></details>
       <details><summary>Can I list my own item?</summary><p>Yes. Sign in to submit a listing with a photo and general public pickup area. Do not enter a home address, hostel room number or other private location.</p></details>
       <details><summary>Can I book or pay for an item here?</summary><p>Not yet. Signed-in renters can send a request for a member-owned listing. The owner must accept before contact details are shared. Utileo does not collect payments or guarantee availability.</p></details>
       <details><summary>How is student verification handled?</summary><p>The current setup uses email verification. A mobile number collected during signup is not SMS-verified yet.</p></details>
@@ -168,11 +168,11 @@
 
 <footer class="site-footer">
   <div class="wrap foot-in">
-    <div><b class="logo">UT utileo</b><p>Borrow what you need. Earn from what you own.</p></div>
+    <div><b class="logo footer-logo"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="15" fill="url(#brandGrad)"/><path d="M13 15v12c0 6 4 10 11 10s11-4 11-10V15h-7v12c0 3-1 5-4 5s-4-2-4-5V15z" fill="#fff"/><circle cx="35" cy="12" r="4" fill="#ffd36b"/></svg><span class="logo-word">utileo</span></b><p>Borrow what you need. Earn from what you own.</p></div>
     <div><h4>Categories</h4><div class="foot-links" id="footCats"></div></div>
     <div><h4>Explore</h4><div class="foot-links"><a href="#how">How it works</a><a href="#why">Why Utileo</a><a href="#faq">FAQs</a><a href="#trust">Trust &amp; safety</a><a href="terms.html">Terms &amp; Conditions</a><a href="terms.html#privacy">Privacy Notice</a></div></div>
   </div>
-  <div class="wrap"><small>© 2026 Utileo · Working name, subject to brand clearance. Sample listings shown for demo.</small></div>
+  <div class="wrap"><small>© 2026 Utileo · Working name, subject to brand clearance. A student-powered campus marketplace.</small></div>
 </footer>
 
 <div class="overlay hidden" id="overlay" role="dialog" aria-modal="true">
@@ -180,6 +180,6 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.114.0"></script>
-<script src="app.js?v=31" defer></script>
+<script src="app.js?v=32" defer></script>
 </body>
 </html>
