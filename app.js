@@ -669,7 +669,9 @@ function renderListForm() {
       price = Number($("listingPrice").value), condition = $("listingCondition").value.trim(),
       description = $("listingDescription").value.trim(), address = $("listingAddress").value.trim(),
       photo = $("listingPhoto").files[0], available_from=$("listingAvailableFrom").value||null, available_to=$("listingAvailableTo").value||null;
-    const prohibitedListingTerms = /\b(stolen|counterfeit|fake\s+(?:id|document|passport)|weapon|firearm|gun|ammunition|explosive|bomb|illegal\s+drug|cocaine|heroin|methamphetamine|marijuana|cannabis|alcohol|liquor|beer|wine|cigarette|tobacco|vape|e-?cigarette|prescription\s+medicine|forged\s+(?:id|document)|ivory|wildlife\s+product)\b/i;\n    if (prohibitedListingTerms.test([title, category, subcategory, condition, description].join(" "))) { toast("This item may be prohibited. Illegal, stolen, counterfeit or restricted goods cannot be listed."); return; }\n    if ((available_from&&!available_to)||(available_to&&!available_from)||(available_from&&available_to&&available_to<available_from)) { toast("Choose both valid availability dates or leave both blank."); return; }
+    const prohibitedListingTerms = /\b(stolen|counterfeit|fake\s+(?:id|document|passport)|weapon|firearm|gun|ammunition|explosive|bomb|illegal\s+drug|cocaine|heroin|methamphetamine|marijuana|cannabis|alcohol|liquor|beer|wine|cigarette|tobacco|vape|e-?cigarette|prescription\s+medicine|forged\s+(?:id|document)|ivory|wildlife\s+product)\b/i;
+    if (prohibitedListingTerms.test([title, category, subcategory, condition, description].join(" "))) { toast("This item may be prohibited. Illegal, stolen, counterfeit or restricted goods cannot be listed."); return; }
+    if ((available_from&&!available_to)||(available_to&&!available_from)||(available_from&&available_to&&available_to<available_from)) { toast("Choose both valid availability dates or leave both blank."); return; }
      if (!title || title.length > 80 || !subcategory || !condition || condition.length > 60 || !description || description.length > 500 || !address || address.length > 120 || !photo || !Number.isInteger(price) || price < 1 || price > 100000) { toast("Please complete all details, add a pickup location and upload an item photo."); return; }
     if (needSupabase()) return;
     if (!["image/jpeg", "image/png", "image/webp"].includes(photo.type) || photo.size > 5 * 1024 * 1024) { toast("Choose an image under 5 MB."); return; }
@@ -697,7 +699,17 @@ let liveListingsLoaded = false;
 async function loadLive() {
   if (!sb) { liveListingsLoaded = true; renderHome(); return; }
   let rows, error;
-  try {\n    const pageSize = 500;\n    rows = [];\n    for (let offset = 0; ; offset += pageSize) {\n      const page = await sb.from("listings").select("id,owner_id,title,category,subcategory,price_per_day,condition,description,image_url,pickup_area,available_from,available_to,created_at").order("created_at", { ascending: false }).range(offset, offset + pageSize - 1);\n      if (page.error) { error = page.error; break; }\n      const batch = page.data || [];\n      rows.push(...batch);\n      if (batch.length < pageSize) break;\n    }\n  }
+  try {
+    const pageSize = 500;
+    rows = [];
+    for (let offset = 0; ; offset += pageSize) {
+      const page = await sb.from("listings").select("id,owner_id,title,category,subcategory,price_per_day,condition,description,image_url,pickup_area,available_from,available_to,created_at").order("created_at", { ascending: false }).range(offset, offset + pageSize - 1);
+      if (page.error) { error = page.error; break; }
+      const batch = page.data || [];
+      rows.push(...batch);
+      if (batch.length < pageSize) break;
+    }
+  }
   catch (e) { console.error("Utileo: unable to load listings", e); liveListingsLoaded = true; soft = true; try { route(); } finally { soft = false; } return; }
   if (error || !rows) { if (error) console.error("Utileo: listings query failed", error); liveListingsLoaded = true; soft = true; try { renderHome(); route(); } finally { soft = false; } return; }
   for (let i = ITEMS.length - 1; i >= 0; i--) if (ITEMS[i].live) ITEMS.splice(i, 1);
