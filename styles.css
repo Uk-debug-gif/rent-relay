@@ -556,3 +556,53 @@ body.modal-open{overflow:hidden}
 
 /* Availability date controls */
 .detail-info .date-grid{grid-template-columns:1fr 1fr}
+
+
+/* ---------- 3D interaction + motion polish ---------- */
+:root{
+  --motion-fast: 180ms;
+  --motion-smooth: cubic-bezier(.2,.75,.25,1);
+}
+html{scroll-behavior:smooth}
+.site-header{transition:box-shadow .28s var(--motion-smooth),background .28s var(--motion-smooth)}
+nav#mainNav a{position:relative;transition:color .22s ease,transform .22s ease}
+nav#mainNav a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:2px;border-radius:9px;background:var(--brand);transition:right .24s var(--motion-smooth)}
+nav#mainNav a:hover:after{right:0}
+.primary,.secondary,.menu-btn{transition:transform .22s var(--motion-smooth),box-shadow .22s ease,background .22s ease,border-color .22s ease,color .22s ease}
+.primary:hover,.secondary:hover{transform:translateY(-2px)}
+.primary:active,.secondary:active{transform:translateY(0) scale(.97)}
+.hero-product{transform:perspective(900px) rotateY(-8deg) rotateX(4deg) rotate(-2deg);animation:utHeroFloat 5.5s ease-in-out infinite;transform-style:preserve-3d;transition:transform .45s var(--motion-smooth),box-shadow .45s ease}
+.hero-product:hover{transform:perspective(900px) rotateY(0) rotateX(0) rotate(0) translateY(-8px);box-shadow:0 34px 76px #172b3526}
+.hero-product span{display:inline-block;transform:translateZ(28px)}
+.float-tag{animation:utTagFloat 6s ease-in-out infinite;transition:transform .3s var(--motion-smooth),box-shadow .3s ease}
+.tag2{animation-delay:-2.8s}
+.float-tag:hover{transform:translateY(-7px) rotate(-2deg);box-shadow:0 18px 35px #172b3520}
+.category-card,.product,.steps article,.why-card{transform-style:preserve-3d;backface-visibility:hidden;transition:transform .34s var(--motion-smooth),box-shadow .34s ease,border-color .25s ease}
+.category-card .cat-emoji,.product-art .emoji{transition:transform .35s var(--motion-smooth)}
+.product-art{overflow:hidden}
+.product-art .product-photo{transition:transform .55s var(--motion-smooth),filter .4s ease}
+.subtile,.faq details,.account-tabs button{transition:transform .24s var(--motion-smooth),box-shadow .24s ease,border-color .24s ease,background .24s ease}
+.subtile:hover,.account-tabs button:hover{transform:translateY(-2px)}
+.faq details[open]{box-shadow:0 12px 28px #172b350c}
+@media (hover:hover) and (pointer:fine){
+  .product:hover,.product:focus-within{transform:perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-7px) scale(1.012);box-shadow:0 22px 42px #172b3520;border-color:#b8d9cf}
+  .category-card:hover{transform:perspective(900px) rotateX(2deg) rotateY(-3deg) translateY(-7px);box-shadow:0 22px 42px #172b351c}
+  .category-card:hover .cat-emoji{transform:translateZ(22px) rotate(-7deg) scale(1.08)}
+  .product:hover .product-photo{transform:scale(1.075);filter:saturate(1.06)}
+  .product:hover .product-art .emoji{transform:translateZ(18px) scale(1.1) rotate(-3deg)}
+  .steps article:hover,.why-card:hover{transform:perspective(900px) rotateX(2deg) translateY(-6px);box-shadow:0 20px 38px #172b3518}
+}
+@keyframes utHeroFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes utTagFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes utFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hero>div:first-child{animation:utFadeUp .7s var(--motion-smooth) both}
+.hero-art{animation:utFadeUp .85s var(--motion-smooth) .08s both}
+.section-head{animation:utFadeUp .6s var(--motion-smooth) both}
+@media(max-width:760px){
+  .hero-product{transform:rotate(-2deg);animation:utHeroFloat 6s ease-in-out infinite}
+  .product:hover,.category-card:hover,.steps article:hover,.why-card:hover{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-product,.float-tag,.hero>div:first-child,.hero-art,.section-head{animation:none!important}
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
