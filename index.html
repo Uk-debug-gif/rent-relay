@@ -14,7 +14,7 @@
 <meta property="og:title" content="Utileo — Campus rentals, made simple">
 <meta property="og:description" content="Find useful things shared by students around your campus. Rent for the days you need.">
 <meta name="robots" content="index,follow">
-<link rel="stylesheet" href="styles.css?v=22">
+<link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -158,7 +158,7 @@
     </div>
   </section>
 
-  <section id="account" class="page hidden"><div class="wrap account-wrap"><div class="account-heading"><span class="eyebrow">YOUR UTILEO</span><h1>My Profile</h1><p>Manage your profile, listings, rentals and conversations.</p></div><div class="account-layout"><nav class="account-tabs" aria-label="Account sections"><button data-account-tab="profile" class="active">Profile</button><button data-account-tab="listings">My Listings</button><button data-account-tab="borrowed">My Borrowed Items</button><button data-account-tab="requests">Rental Requests</button><button data-account-tab="chats">Chats</button></nav><div class="account-panel" id="accountPanel">Loading your account…</div></div><button class="secondary account-signout" id="accountSignout" type="button">Sign out</button></div></section>
+  <section id="account" class="page hidden"><div class="wrap account-wrap"><div class="account-heading"><span class="eyebrow">YOUR UTILEO</span><h1>My Profile</h1><p>Manage your profile, listings, rentals and conversations.</p></div><div class="account-layout"><nav class="account-tabs" aria-label="Account sections"><button data-account-tab="profile" class="active">Profile</button><button data-account-tab="listings">My Listings</button><button data-account-tab="borrowed">My Borrowed Items</button><button data-account-tab="requests">Rental Requests</button><button data-account-tab="chats">Chats</button><button data-account-tab="admin" id="adminTab" hidden>Admin review</button></nav><div class="account-panel" id="accountPanel">Loading your account…</div></div><button class="secondary account-signout" id="accountSignout" type="button">Sign out</button></div></section>
 
   <!-- ============ ITEM DETAIL PAGE ============ -->
   <section id="detail" class="page hidden">
@@ -180,6 +180,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.114.0"></script>
-<script src="app.js?v=35" defer></script>
+<script src="app.js?v=36" defer></script>
+<script src="responsive.js?v=1" defer></script>
 </body>
 </html>
