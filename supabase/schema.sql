@@ -285,7 +285,7 @@ create policy "Members can inspect own listing photos" on storage.objects
 create unique index if not exists booking_one_pending_per_renter_item
   on public.booking_requests(listing_id,renter_id) where status='pending';
 -- Prevent overlapping accepted date ranges for the same item, including concurrent accept attempts.
-create extension if not exists btree_gist;
+create extension if not exists btree_gist with schema extensions;
 drop index if exists public.booking_no_overlapping_accepted_dates;
 create or replace function public.guard_booking_overlap()
 returns trigger language plpgsql set search_path = ''
