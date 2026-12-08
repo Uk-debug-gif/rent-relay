@@ -504,7 +504,11 @@ drop policy if exists "Members can read approved or own listings" on public.list
 create policy "Public can read approved listings" on public.listings for select to anon using(status='approved');
 create policy "Members can read approved or own listings" on public.listings for select to authenticated using(status='approved' or owner_id=(select auth.uid()) or private.is_utileo_admin());
 drop policy if exists "Admins can moderate listings" on public.listings;
-create policy "Admins can moderate listings" on public.listings for update to authenticated using(private.is_utileo_admin()) with check(private.is_utileo_admin());
+drop policy if exists "Owners can update their own listings" on public.listings;
+drop policy if exists "Owners and admins can update listings" on public.listings;
+create policy "Owners and admins can update listings" on public.listings for update to authenticated
+using((owner_id=(select auth.uid())) or private.is_utileo_admin())
+with check((owner_id=(select auth.uid())) or private.is_utileo_admin());
 grant select(status) on public.listings to authenticated;
 grant update(status) on public.listings to authenticated;
 create or replace function private.guard_listing_moderation()
