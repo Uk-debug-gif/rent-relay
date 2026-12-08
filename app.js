@@ -581,7 +581,11 @@ async function openRequestBox() {
 let activeAccountTab = "profile";
 async function openAccountPage(tab="profile") {
   if (!currentSession?.user?.id) { openLogin("login"); return; }
-  activeAccountTab = ["profile","listings","borrowed","requests","chats"].includes(tab) ? tab : "profile";
+  const { data: roleData } = await sb.from("profiles").select("is_admin").eq("id", currentSession.user.id).maybeSingle();
+  const isAdmin = roleData?.is_admin === true;
+  const adminTab = $("adminTab");
+  if (adminTab) adminTab.hidden = !isAdmin;
+  activeAccountTab = ["profile","listings","borrowed","requests","chats"].includes(tab) ? tab : (tab === "admin" && isAdmin ? "admin" : "profile");
   show("account"); document.title = "My Utileo | Utileo";
   document.querySelectorAll("[data-account-tab]").forEach(b=>b.classList.toggle("active",b.dataset.accountTab===activeAccountTab));
   const host=$("accountPanel"); host.innerHTML="<p>Loading…</p>";
@@ -593,7 +597,7 @@ async function openAccountPage(tab="profile") {
     $("saveProfile").onclick=async()=>{const full_name=$("profileName").value.trim();if(!full_name){toast("Enter your name.");return;}const {error}=await sb.from("profiles").update({full_name}).eq("id",currentSession.user.id);if(error){toast("Profile could not be updated.");return;}toast("Profile updated.");};
   } else if(activeAccountTab==="listings" || activeAccountTab==="borrowed"){
     const own=activeAccountTab==="listings";
-    let q=sb.from("listings").select("id,title,price_per_day,created_at,available_from,available_to").order("created_at",{ascending:false});
+    let q=sb.from("listings").select("id,title,price_per_day,created_at,available_from,available_to,status").order("created_at",{ascending:false});
     if(own) q=q.eq("owner_id",currentSession.user.id);
     const {data,error}=await q.limit(100);
     if(error){host.textContent="Could not load items.";return;}
@@ -605,7 +609,21 @@ async function openAccountPage(tab="profile") {
       const map=Object.fromEntries((items||[]).map(x=>[x.id,x]));
       rows=(req||[]).map(x=>({...map[x.listing_id],...x})).filter(x=>x.id);
     }
-    host.innerHTML=rows.length?rows.map(x=>`<article class="account-item"><b>${esc(x.title||"Item")}</b><p>${own?("₹"+Number(x.price_per_day||0)+"/day · Availability: "+(x.available_from||"Not set")+" to "+(x.available_to||"Not set")):(esc(x.start_date)+" · "+x.rental_days+" day(s) · "+esc(x.status))}</p>${own?`<a href="#/i/live-${esc(x.id)}">View listing →</a>`:""}</article>`).join(""):"<p>No items to show yet.</p>";
+    host.innerHTML=rows.length?rows.map(x=>`<article class="account-item"><b>${esc(x.title||"Item")}</b><p>${own?("₹"+Number(x.price_per_day||0)+"/day · "+esc(x.status||"approved").toUpperCase()+" · Availability: "+(x.available_from||"Not set")+" to "+(x.available_to||"Not set")):(esc(x.start_date)+" · "+x.rental_days+" day(s) · "+esc(x.status))}</p>${own?(x.status==="approved"?`<a href="#/i/live-${esc(x.id)}">View listing →</a>`:`<span class="moderation-note">${x.status==="pending"?"Waiting for admin approval":"Listing rejected"}</span>`):""}</article>`).join(""):"<p>No items to show yet.</p>";
+  } else if(activeAccountTab==="admin"){
+    const {data:pending,error:pendingError}=await sb.from("listings").select("id,title,category,subcategory,price_per_day,condition,description,image_url,pickup_area,created_at,owner_id").eq("status","pending").order("created_at",{ascending:true}).limit(100);
+    if(pendingError){host.textContent="Could not load pending listings. Please refresh.";return;}
+    host.innerHTML=`<div class="admin-heading"><div><h2>Listing review</h2><p class="muted">Approve genuine student listings before they appear in the marketplace.</p></div><span class="admin-count">${(pending||[]).length} pending</span></div>${(pending||[]).length?(pending||[]).map(x=>`<article class="admin-review"><div class="admin-review-image">${x.image_url?`<img src="${esc(x.image_url)}" alt="${esc(x.title)}" loading="lazy">`:"<span>📦</span>"}</div><div class="admin-review-copy"><span class="eyebrow">${esc(x.category)} · ${esc(x.subcategory)}</span><h3>${esc(x.title)}</h3><p>${esc(x.description||"No description provided")}</p><small>${esc(x.condition)} · ₹${Number(x.price_per_day||0).toLocaleString("en-IN")}/day · ${esc(x.pickup_area||"Pickup area not set")}</small><div class="admin-review-actions"><button class="primary" data-moderate="${esc(x.id)}" data-status="approved" type="button">Approve listing</button><button class="secondary" data-moderate="${esc(x.id)}" data-status="rejected" type="button">Reject</button></div></div></article>`).join(""):"<div class='empty'><b>All caught up.</b><p>No listings are waiting for review.</p></div>"}`;
+    host.querySelectorAll("[data-moderate]").forEach(button=>button.onclick=async()=>{
+      const nextStatus=button.dataset.status, listingId=button.dataset.moderate;
+      if(nextStatus==="rejected"&&!window.confirm("Reject this listing? It will not be visible in the marketplace.")) return;
+      button.disabled=true;
+      const {data:updated,error:updateError}=await sb.from("listings").update({status:nextStatus}).eq("id",listingId).eq("status","pending").select("id").maybeSingle();
+      if(updateError||!updated){toast("Could not update this listing. Check admin access and try again.");button.disabled=false;return;}
+      toast(nextStatus==="approved"?"Listing approved and published.":"Listing rejected.");
+      await loadLive();
+      openAccountPage("admin");
+    });
   } else if(activeAccountTab==="requests"){
     const {data,error}=await sb.from("booking_requests").select("id,listing_id,status,start_date,rental_days,message,renter_id").order("created_at",{ascending:false}).limit(100);
     if(error){host.textContent="Could not load rental requests.";return;}
@@ -694,7 +712,7 @@ function renderListForm() {
       await sb.storage.from("listing-images").remove([imagePath]);
       toast("Listing save failed: " + error.message); $("saveListing").disabled = false; $("saveListing").textContent = "Submit listing"; return;
     }
-    closeModal(); toast("Your item and photo were listed successfully!"); loadLive();
+    closeModal(); toast("Your listing was submitted for admin review. It will appear after approval."); loadLive();
   };
 }
 $("listHero").onclick = listItem;
@@ -709,7 +727,7 @@ async function loadLive() {
     const pageSize = 500;
     rows = [];
     for (let offset = 0; ; offset += pageSize) {
-      const page = await sb.from("listings").select("id,owner_id,title,category,subcategory,price_per_day,condition,description,image_url,pickup_area,available_from,available_to,created_at").order("created_at", { ascending: false }).range(offset, offset + pageSize - 1);
+      const page = await sb.from("listings").select("id,owner_id,title,category,subcategory,price_per_day,condition,description,image_url,pickup_area,available_from,available_to,created_at,status").eq("status","approved").order("created_at", { ascending: false }).range(offset, offset + pageSize - 1);
       if (page.error) { error = page.error; break; }
       const batch = page.data || [];
       rows.push(...batch);
