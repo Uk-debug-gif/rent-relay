@@ -1080,3 +1080,90 @@ nav#mainNav a:hover{color:#635bdb}
  .guide-grid{gap:24px}
 }
 @media(prefers-reduced-motion:reduce){.product,.category-card,.steps article,.why-card{transition:none}}
+
+
+/* ===== Utileo depth & motion pass ===== */
+:root{
+  --motion-ease:cubic-bezier(.2,.75,.25,1);
+  --depth-shadow:0 24px 55px rgba(40,34,92,.14);
+}
+.hero{isolation:isolate;perspective:1200px}
+.hero-art{perspective:1100px;transform-style:preserve-3d}
+.hero-circle{transform:translateZ(-35px);animation:orb-drift 8s ease-in-out infinite}
+.hero-product{transform-style:preserve-3d;animation:product-float 6.5s ease-in-out infinite;will-change:transform}
+.hero-product span{display:block;transform:translateZ(28px);filter:drop-shadow(0 12px 10px #34305a20)}
+.hero-product b{transform:translateZ(18px)}
+.float-tag{transform:translateZ(55px);animation:tag-float 5.5s ease-in-out infinite}
+.tag2{animation-delay:-2.4s}
+@keyframes orb-drift{
+  0%,100%{transform:translate3d(0,0,-35px) scale(1)}
+  50%{transform:translate3d(8px,-13px,-35px) scale(1.045)}
+}
+@keyframes product-float{
+  0%,100%{transform:translate3d(0,0,0) rotate(-4deg) rotateY(-7deg)}
+  50%{transform:translate3d(0,-13px,24px) rotate(-1deg) rotateY(7deg)}
+}
+@keyframes tag-float{
+  0%,100%{translate:0 0;rotate:0deg}
+  50%{translate:0 -9px;rotate:1.5deg}
+}
+@keyframes soft-entrance{
+  from{opacity:0;transform:translateY(22px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.hero>div:first-child{animation:soft-entrance .75s var(--motion-ease) both}
+.hero-art{animation:soft-entrance .9s .12s var(--motion-ease) both}
+.section-head{animation:soft-entrance .65s var(--motion-ease) both}
+.category-card,.product,.steps article,.why-card{
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+  will-change:transform;
+}
+.category-card:hover{
+  transform:perspective(850px) translateY(-7px) rotateX(3deg) rotateY(-2deg);
+  box-shadow:0 24px 40px rgba(57,49,107,.16);
+}
+.product:hover,.product:focus-visible{
+  transform:perspective(900px) translateY(-8px) rotateX(2.5deg) rotateY(-1.5deg);
+  box-shadow:0 26px 48px rgba(57,49,107,.18);
+}
+.product-art{overflow:hidden;transform-style:preserve-3d}
+.product-art:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.42) 48%,transparent 72%);
+  transform:translateX(-130%);transition:transform .75s var(--motion-ease);
+}
+.product:hover .product-art:after{transform:translateX(130%)}
+.product-art .emoji,.product-art .product-photo{transform:translateZ(18px);transition:transform .45s var(--motion-ease)}
+.product:hover .product-art .emoji{transform:translateZ(35px) scale(1.12) rotate(-4deg)}
+.product:hover .product-art .product-photo{transform:translateZ(28px) scale(1.07)}
+.steps article:hover,.why-card:hover{
+  transform:perspective(850px) translateY(-6px) rotateX(2deg);
+  box-shadow:0 22px 42px rgba(57,49,107,.15);
+}
+.steps article>div,.why-card>span{box-shadow:0 8px 18px rgba(99,91,219,.13);transition:transform .35s var(--motion-ease)}
+.steps article:hover>div,.why-card:hover>span{transform:translateZ(16px) rotate(-7deg) scale(1.08)}
+.primary:hover,.secondary:hover,.details:hover{transform:translateY(-2px)}
+.category-card,.product,.steps article,.why-card{transition:transform .35s var(--motion-ease),box-shadow .35s var(--motion-ease),border-color .25s}
+.category-card:focus-visible,.product:focus-visible{outline:3px solid #8d86ee;outline-offset:4px}
+.faq details{transition:transform .25s var(--motion-ease),border-color .25s,box-shadow .25s}
+.faq details:hover{transform:translateX(4px)}
+.site-header{transition:box-shadow .25s,background .25s}
+.site-header:has(+ main) {box-shadow:0 6px 24px rgba(25,27,45,.045)}
+.banner .big{filter:drop-shadow(0 16px 12px rgba(70,60,140,.12));animation:emoji-hover 5s ease-in-out infinite}
+@keyframes emoji-hover{0%,100%{transform:translateY(-35%) rotate(-5deg)}50%{transform:translateY(calc(-35% - 9px)) rotate(5deg)}}
+@media(max-width:760px){
+  .hero-art{perspective:800px}
+  .hero-product{animation:product-float 7s ease-in-out infinite}
+  .category-card:hover,.product:hover,.steps article:hover,.why-card:hover{transform:translateY(-3px)}
+  .faq details:hover{transform:none}
+}
+@media(hover:none){
+  .category-card:hover,.product:hover,.steps article:hover,.why-card:hover{transform:none}
+  .product-art:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero>div:first-child,.hero-art,.hero-circle,.hero-product,.float-tag,.section-head,.banner .big{animation:none!important}
+  .category-card,.product,.steps article,.why-card,.faq details,.primary,.secondary{transition:none!important}
+  .category-card:hover,.product:hover,.steps article:hover,.why-card:hover,.faq details:hover{transform:none!important}
+}
