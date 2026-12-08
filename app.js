@@ -647,10 +647,10 @@ function listItem() {
 function renderListForm() {
   if (!currentSession?.user?.id) { afterLoginListItem = true; openLogin("login"); return; }
   openModal(`<span class="eyebrow">SHARE WITH YOUR CAMPUS</span><h2>List an item</h2><p>Add a real item. Your listing appears publicly only after admin approval.</p><p class="form-hint">Allowed: genuine, legal, safe-to-share items. Prohibited: stolen or counterfeit goods, weapons, explosives, illegal drugs, alcohol, tobacco/vapes, prescription medicines, forged IDs/documents, and restricted wildlife or animal products.</p>
-    <label>Item name<input id="listingName" maxlength="80" placeholder="e.g. Scientific calculator"></label>
+    <label>Item name<input id="listingName" maxlength="80" placeholder="Enter your item name"></label>
     <label>Category<select id="listingCategory">${CATS.map(c => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("")}</select></label>
     <label>Subcategory<select id="listingSub"></select></label>
-    <label>Price per day (₹)<input id="listingPrice" type="number" min="1" max="100000" placeholder="25"></label>
+    <label>Price per day (₹)<input id="listingPrice" type="number" min="1" max="100000" placeholder="Enter daily price"></label>
     <label>Condition<input id="listingCondition" maxlength="60" placeholder="Good condition"></label>
     <label>Item description<textarea id="listingDescription" rows="3" maxlength="500" placeholder="Describe the item, its features, size, included accessories and any existing marks"></textarea></label>
     <label>Available from<input id="listingAvailableFrom" type="date" min="${todayISO()}"></label><label>Available to<input id="listingAvailableTo" type="date" min="${todayISO()}"></label><p class="form-hint">Set the dates when your item can be requested. Leave both blank for flexible availability.</p>
