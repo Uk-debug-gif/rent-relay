@@ -1647,3 +1647,211 @@ nav#mainNav a:hover{color:#9b7700}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* ===== Utileo complete product polish: home, marketplace, account and forms ===== */
+:root{
+  --surface:#fff;
+  --surface-muted:#f7f7f3;
+  --ink:#202018;
+  --text:#3d3e36;
+  --muted:#73746b;
+  --line:#e7e6de;
+  --brand:#e6b91e;
+  --brand-dark:#c99b08;
+  --brand-soft:#fff6d5;
+  --success:#16835d;
+  --danger:#b5473c;
+  --focus:rgba(201,155,8,.24);
+}
+body{color:var(--text);background:#f7f7f3}
+p{line-height:1.7}
+a{transition:color .15s ease}
+button{cursor:pointer}
+button:disabled{opacity:.58;cursor:not-allowed;transform:none!important}
+.site-header{z-index:50}
+.header-in{height:72px}
+.header-actions{gap:8px}
+.header-actions .primary,.header-actions .secondary{min-height:40px;padding:9px 14px;font-size:13px}
+.user-handle{color:#56574f;font-weight:700}
+nav#mainNav{gap:24px}
+nav#mainNav a{font-size:13px;font-weight:600}
+nav#mainNav a:after{height:2px;bottom:-8px;background:#c99b08}
+.menu-btn{border-color:#e7e6de;background:#fff;border-radius:9px}
+.mobile-menu-action{border:0;background:transparent;text-align:left;padding:12px 14px;font-weight:600;color:#3d3e36}
+.primary{font-weight:700;letter-spacing:-.01em}
+.secondary{font-weight:650}
+.topline{font-weight:600}
+.logo-word{letter-spacing:-.045em}
+
+/* Page-level spacing and headings */
+.page{min-height:55vh}
+.account-wrap{max-width:1200px}
+.account-heading h1{font-size:clamp(30px,4vw,40px);letter-spacing:-.05em;margin:8px 0}
+.account-heading p{color:#73746b}
+.crumbs{display:flex;flex-wrap:wrap;gap:9px;align-items:center;color:#77786f;font-size:12px}
+.crumbs a:hover{color:#947000;text-decoration:underline;text-underline-offset:3px}
+.banner{position:relative;overflow:hidden}
+.banner .wrap{position:relative;z-index:1}
+.banner .big{pointer-events:none;right:5%;top:50%;transform:translateY(-50%);opacity:.45}
+
+/* Listing detail page */
+#detail{background:#f7f7f3;padding:28px 0 72px}
+#detail .wrap{max-width:1200px}
+#detail .crumbs{margin:0 0 22px}
+.detail-grid{grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:42px;align-items:start}
+.detail-art{min-height:430px;position:sticky;top:100px;border:1px solid #e7e6de;border-radius:16px;background:#f0efe8;box-shadow:0 4px 14px rgba(30,30,20,.035)}
+.detail-art .detail-photo{min-height:430px;max-height:620px;object-fit:contain;border-radius:16px}
+.detail-art .emoji{font-size:clamp(100px,15vw,170px);filter:none}
+.detail-art .condition{top:16px;left:16px}
+.detail-info{min-width:0}
+.detail-info>.eyebrow{color:#92720d}
+.detail-info h1{font-size:clamp(30px,4vw,42px);letter-spacing:-.05em;line-height:1.12;margin:9px 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{padding:7px 10px;border:1px solid #e7e6de;border-radius:7px;background:#fff;color:#62635b;font-size:11px}
+.big-price{font-size:30px;letter-spacing:-.04em;color:#24241d;margin:18px 0}
+.big-price small{font:500 13px 'DM Sans',sans-serif;color:#77786f;letter-spacing:0}
+.desc{font-size:14px;color:#62635b;line-height:1.8}
+.contact-panel{border:1px solid #e7e6de;border-radius:12px;background:#fff;padding:17px}
+.contact-panel b{color:#25251e}
+.contact-panel a{color:#856700}
+.rent-box{border:1px solid #e7e6de;border-radius:14px;background:#fff;padding:22px;box-shadow:0 3px 12px rgba(30,30,20,.035)}
+.rent-box h2{font-size:20px;letter-spacing:-.035em;margin-bottom:14px}
+.rent-box label,.modal label{display:block;font-size:12px;font-weight:700;color:#44453d;margin:13px 0}
+.rent-box input,.rent-box textarea,.modal input:not([type=file]),.modal select,.modal textarea,.account-panel input,.account-panel select,.account-panel textarea,.chat-box input{
+ display:block;width:100%;min-height:44px;margin-top:6px;padding:10px 12px;border:1px solid #deded5;border-radius:8px;background:#fff;color:#303129;font:500 14px 'DM Sans',sans-serif;box-shadow:none
+}
+.rent-box textarea,.modal textarea,.account-panel textarea{min-height:92px;resize:vertical}
+.rent-box input:focus,.rent-box textarea:focus,.modal input:focus,.modal select:focus,.modal textarea:focus,.account-panel input:focus,.account-panel select:focus,.account-panel textarea:focus,.chat-box input:focus{outline:3px solid var(--focus);border-color:#c9a83d}
+.rent-row{gap:12px}
+.summary{padding:14px;border:1px solid #eee8d5;border-radius:9px;background:#fffaf0;margin:14px 0}
+.summary b{font-size:20px}
+.note,.form-hint{font-size:12px;color:#77786f;line-height:1.6}
+.checklist{gap:9px}
+.checklist li{background:#fff;border-color:#e7e6de;border-radius:9px}
+
+/* Account dashboard, listing management and chat */
+.account-layout{grid-template-columns:220px minmax(0,1fr);gap:18px}
+.account-tabs{align-self:start;padding:8px;border:1px solid #e7e6de;border-radius:13px;background:#fff}
+.account-tabs button{min-height:42px;padding:11px 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:#55564e;font-size:13px}
+.account-tabs button:hover{background:#f8f7f1;color:#25251e}
+.account-tabs button.active{background:#fff6d5;border-color:#f0df9d;color:#6d5600}
+.account-panel{min-width:0;min-height:320px;padding:24px;border:1px solid #e7e6de;border-radius:13px;background:#fff;box-shadow:0 3px 12px rgba(30,30,20,.025);overflow-wrap:anywhere}
+.account-panel h2{font-size:20px;letter-spacing:-.035em;margin:0 0 12px}
+.account-panel>p{color:#73746b}
+.account-panel label{font-size:12px;color:#4b4c44}
+.account-item{padding:17px 0;border-bottom:1px solid #efeee8}
+.account-item:last-child{border-bottom:0}
+.account-item>b{display:block;font-size:15px;color:#292a23;margin-bottom:4px}
+.account-item p{margin:5px 0 9px;color:#73746b;line-height:1.6}
+.account-item a{font-size:13px;color:#816400;font-weight:700}
+.account-item button{margin:5px 6px 0 0}
+.account-signout{margin-top:16px}
+.admin-heading{padding-bottom:15px;border-bottom:1px solid #efeee8}
+.admin-heading h2{margin:0 0 5px}
+.admin-count{border:1px solid #eee0a9;background:#fff8df;color:#725900;border-radius:7px;font-variant-numeric:tabular-nums}
+.admin-review{grid-template-columns:140px minmax(0,1fr);gap:18px;padding:20px 0;border-color:#efeee8}
+.admin-review-image{min-height:130px;border-radius:10px;background:#f4f3ed}
+.admin-review-copy h3{font-size:17px;letter-spacing:-.025em}
+.admin-review-copy .eyebrow{font-size:10px}
+.admin-review-copy small{line-height:1.7}
+.admin-review-actions .primary,.admin-review-actions .secondary{min-height:38px;padding:8px 12px;font-size:12px}
+.chat-box{border:1px solid #e7e6de;border-radius:12px;padding:16px;background:#fff}
+.chat-box h3{font-size:16px}
+.chat-messages{padding:12px;border-radius:9px;background:#f7f7f3}
+.chat-messages p{border:1px solid #e9e8e1;border-radius:12px;background:#fff;color:#3e3f37;line-height:1.5}
+.chat-messages p.mine{background:#fff4c8;border-color:#f0df9d}
+.chat-box form{align-items:center}
+.chat-box form input{margin:0}
+.booking-card{border:1px solid #e7e6de;border-radius:11px;padding:16px}
+.contact-details{background:#fff8df;border:1px solid #f0e4bc}
+
+/* Modal forms: readable, accessible and consistent */
+.overlay{background:rgba(24,24,18,.58);backdrop-filter:blur(3px);padding:20px}
+.modal{width:min(100%,600px);padding:30px;border:1px solid rgba(255,255,255,.65);border-radius:16px;box-shadow:0 24px 80px rgba(20,20,15,.22)}
+.modal .eyebrow{color:#92720d}
+.modal h2{font-size:25px;letter-spacing:-.04em;padding-right:30px}
+.modal p{color:#6e6f66;line-height:1.65}
+.modal .close{width:36px;height:36px;right:16px;top:16px;border-radius:9px;background:#f5f3e9;color:#45453d}
+.modal label{font-size:12px}
+.modal input[type=file]{width:100%;padding:11px;border:1px dashed #d9d7ca;border-radius:9px;background:#faf9f4;color:#55564e}
+.modal .form-hint{padding:0 1px;font-weight:400}
+.modal .photo-preview{border:1px solid #e7e6de;border-radius:10px;background:#f7f7f3}
+.modal .photo-preview img{max-height:260px;object-fit:contain}
+.modal .primary.wide{margin-top:10px;min-height:46px}
+.form-hint:has(+label){margin-bottom:8px!important}
+
+/* Footer and trust content */
+.site-footer{padding:54px 0 25px;background:#202018;color:#d0d0c6}
+.site-footer .footer-logo{display:inline-flex;align-items:center;gap:9px}
+.site-footer .logo-word{color:#fff}
+.site-footer p{max-width:290px;color:#b9b9ae;line-height:1.7}
+.site-footer h4{font-size:13px;letter-spacing:.04em;color:#f4d66f}
+.site-footer .foot-links{gap:10px;font-size:13px}
+.site-footer a{color:#d4d4ca}
+.site-footer a:hover{color:#f4d66f;text-decoration:none}
+.site-footer small{margin-top:8px;border-color:#ffffff20;color:#aead9f;line-height:1.6}
+.trust{background:#fff}
+.trust-points span{font-size:12px;font-weight:650}
+.rental-guide{background:#202018}
+.rental-guide h2{font-size:clamp(29px,3.5vw,38px);letter-spacing:-.04em;color:#fff}
+.rental-guide p,.guide-list span{color:#c5c5b9}
+.guide-list li{border-bottom:1px solid #ffffff1c}
+.guide-list b{color:#fff}
+.guide-list li:before{background:#f5d66d;color:#292719;border-radius:8px}
+
+/* Empty, error and status states */
+.empty,.notfound{border:1px dashed #deddd4;border-radius:13px;background:#fff;color:#73746b}
+.empty{padding:40px 22px;text-align:center}
+.empty b,.notfound h1{color:#292a23}
+.notfound{padding:64px 20px}
+.toast{border:1px solid #e7e6de;border-radius:10px;background:#202018;color:#fff;box-shadow:0 12px 32px rgba(20,20,15,.2);padding:13px 16px;font-size:13px}
+.image-failed{background:#f4f3ed;object-fit:contain}
+
+/* Keep the visual language quiet across all screens */
+@media(max-width:900px){
+ .detail-grid{grid-template-columns:1fr 1fr;gap:24px}
+ .detail-art{position:relative;top:auto;min-height:330px}
+ .detail-art .detail-photo{min-height:330px}
+ .account-layout{grid-template-columns:1fr}
+ .account-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .header-in{height:auto;min-height:64px}
+ nav#mainNav{gap:0}
+ nav#mainNav.open{padding:10px;background:#fff;border:1px solid #e7e6de;border-radius:12px;box-shadow:0 14px 30px rgba(20,20,15,.12)}
+ .header-actions .primary,.header-actions .secondary{min-height:38px}
+ .detail-grid{grid-template-columns:1fr}
+ .detail-art,.detail-art .detail-photo{min-height:260px}
+ .detail-info h1{font-size:32px}
+ .account-panel{padding:18px}
+ .account-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-review{grid-template-columns:110px minmax(0,1fr);gap:13px}
+ .modal{padding:25px 20px}
+ .overlay{align-items:end;padding:10px}
+ .modal{max-height:calc(var(--app-height) - 20px);border-radius:16px 16px 10px 10px}
+ .rent-box{padding:17px}
+ .guide-grid{gap:28px}
+}
+@media(max-width:480px){
+ .header-actions{gap:4px}
+ .header-actions .primary,.header-actions .secondary{padding:8px 9px;font-size:11px}
+ .user-handle{display:none!important}
+ .logo-word{font-size:18px}
+ .brand-mark{width:32px;height:32px}
+ .account-heading h1{font-size:30px}
+ .account-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px}
+ .account-tabs button{font-size:11px;padding:9px 7px}
+ .account-panel{padding:14px}
+ .admin-review{grid-template-columns:1fr}
+ .admin-review-image{height:170px}
+ .admin-review-actions>*{flex:1}
+ .chat-box form{display:grid;grid-template-columns:1fr auto}
+ .modal h2{font-size:22px}
+ .foot-in{grid-template-columns:1fr 1fr}
+ .site-footer .foot-in>div:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
