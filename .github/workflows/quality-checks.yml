@@ -1,0 +1,27 @@
+name: Utileo quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  frontend-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check responsive.js
+      - name: Type-check TypeScript
+        run: npx --yes --package typescript@5.8.3 tsc --noEmit --strict --target ES2020 --lib ES2020,DOM src/responsive.ts src/database.types.ts
