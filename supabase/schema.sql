@@ -473,3 +473,77 @@ create policy "Participants read messages" on public.messages for select to auth
 create policy "Participants send messages" on public.messages for insert to authenticated with check(sender_id=(select auth.uid()) and exists(select 1 from public.conversation_participants p where p.conversation_id=conversation_id and p.user_id=(select auth.uid())) and exists(select 1 from public.conversations c where c.id=conversation_id and c.status='active'));
 grant select on public.conversations,public.conversation_participants,public.message_requests,public.messages to authenticated;
 grant insert on public.messages to authenticated;
+
+
+-- ================= Utileo hardening / moderation update =================
+create schema if not exists private;
+revoke all on schema private from public, anon, authenticated;
+grant usage on schema private to authenticated;
+alter table public.profiles add column if not exists is_admin boolean not null default false;
+create or replace function private.is_utileo_admin()
+returns boolean language sql stable security definer set search_path = '' as $$
+ select auth.uid() is not null and exists(select 1 from public.profiles p where p.id=auth.uid() and p.is_admin=true);
+$$;
+revoke all on function private.is_utileo_admin() from public,anon,authenticated;
+grant execute on function private.is_utileo_admin() to authenticated;
+create or replace function private.assign_initial_admin()
+returns trigger language plpgsql set search_path = '' as $$
+begin
+ if lower(coalesce(new.email,''))=lower('lakshmikant.pandey2010@gmail.com') then new.is_admin:=true; end if;
+ return new;
+end $$;
+revoke all on function private.assign_initial_admin() from public,anon,authenticated;
+drop trigger if exists profiles_assign_initial_admin on public.profiles;
+create trigger profiles_assign_initial_admin before insert or update of email on public.profiles for each row execute function private.assign_initial_admin();
+alter table public.listings add column if not exists status text not null default 'pending';
+alter table public.listings drop constraint if exists listings_status_check;
+alter table public.listings add constraint listings_status_check check(status in ('pending','approved','rejected'));
+drop policy if exists "Anyone can read listings" on public.listings;
+drop policy if exists "Public can read approved listings" on public.listings;
+drop policy if exists "Members can read approved or own listings" on public.listings;
+create policy "Public can read approved listings" on public.listings for select to anon using(status='approved');
+create policy "Members can read approved or own listings" on public.listings for select to authenticated using(status='approved' or owner_id=(select auth.uid()) or private.is_utileo_admin());
+drop policy if exists "Admins can moderate listings" on public.listings;
+create policy "Admins can moderate listings" on public.listings for update to authenticated using(private.is_utileo_admin()) with check(private.is_utileo_admin());
+grant select(status) on public.listings to authenticated;
+grant update(status) on public.listings to authenticated;
+create or replace function private.guard_listing_moderation()
+returns trigger language plpgsql set search_path = '' as $$
+begin
+ if new.status is distinct from old.status and current_user not in ('postgres','service_role') and not private.is_utileo_admin() then
+  raise exception 'Only an Utileo admin can change listing moderation status';
+ end if;
+ return new;
+end $$;
+revoke all on function private.guard_listing_moderation() from public,anon,authenticated;
+drop trigger if exists listings_guard_moderation on public.listings;
+create trigger listings_guard_moderation before update of status on public.listings for each row execute function private.guard_listing_moderation();
+
+drop policy if exists "Participants read messages" on public.messages;
+create policy "Participants read messages" on public.messages for select to authenticated using(
+ exists(select 1 from public.conversation_participants p where p.conversation_id=messages.conversation_id and p.user_id=(select auth.uid()))
+ and exists(select 1 from public.conversations c where c.id=messages.conversation_id and c.status='active')
+);
+drop policy if exists "Participants send messages" on public.messages;
+create policy "Participants send messages" on public.messages for insert to authenticated with check(
+ sender_id=(select auth.uid())
+ and exists(select 1 from public.conversation_participants p where p.conversation_id=messages.conversation_id and p.user_id=(select auth.uid()))
+ and exists(select 1 from public.conversations c where c.id=messages.conversation_id and c.status='active')
+);
+revoke all on function public.create_rental_conversation() from public,anon,authenticated;
+drop policy if exists "Owners can decide pending requests" on public.booking_requests;
+drop policy if exists "Participants can cancel pending or accepted requests" on public.booking_requests;
+create policy "Participants can update allowed booking requests" on public.booking_requests for update to authenticated
+using(
+ (status='pending' and exists(select 1 from public.listings l where l.id=booking_requests.listing_id and l.owner_id=(select auth.uid())))
+ or (status in ('pending','accepted') and (renter_id=(select auth.uid()) or exists(select 1 from public.listings l where l.id=booking_requests.listing_id and l.owner_id=(select auth.uid()))))
+)
+with check(
+ (status in ('accepted','declined') and exists(select 1 from public.listings l where l.id=booking_requests.listing_id and l.owner_id=(select auth.uid())))
+ or (status='cancelled' and (renter_id=(select auth.uid()) or exists(select 1 from public.listings l where l.id=booking_requests.listing_id and l.owner_id=(select auth.uid()))))
+);
+create index if not exists conversation_participants_user_conversation_idx on public.conversation_participants(user_id,conversation_id);
+create index if not exists message_requests_recipient_status_idx on public.message_requests(recipient_id,status,created_at desc);
+create index if not exists message_requests_sender_idx on public.message_requests(sender_id);
+create index if not exists messages_conversation_created_idx on public.messages(conversation_id,created_at);
+create index if not exists messages_sender_idx on public.messages(sender_id);
