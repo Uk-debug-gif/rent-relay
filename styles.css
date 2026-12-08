@@ -1167,3 +1167,91 @@ nav#mainNav a:hover{color:#635bdb}
   .category-card,.product,.steps article,.why-card,.faq details,.primary,.secondary{transition:none!important}
   .category-card:hover,.product:hover,.steps article:hover,.why-card:hover,.faq details:hover{transform:none!important}
 }
+
+
+/* ===== Utileo sunshine yellow + richer motion pass ===== */
+:root{
+  --brand:#f4c430;
+  --brand-dark:#d99c00;
+  --brand-soft:#fff4c7;
+  --navy:#202018;
+  --motion-ease:cubic-bezier(.2,.75,.25,1);
+  --sun-shadow:0 22px 55px rgba(135,99,0,.16);
+}
+body{background:#fffdf6;color:#242319}
+.topline{background:#26251d;color:#ffe58a}
+.site-header{background:rgba(255,253,246,.92);border-bottom:1px solid #f0e4b9}
+.logo-word{color:#252419}
+.primary,.details{background:linear-gradient(135deg,#ffd84d,#f2b900);color:#29230e;box-shadow:0 8px 18px rgba(220,166,0,.2)}
+.primary:hover,.details:hover{background:linear-gradient(135deg,#ffe477,#f4c430);box-shadow:0 12px 25px rgba(220,166,0,.28)}
+.secondary{border-color:#e8c95e;color:#5a470d;background:#fffdf4}
+.hero{
+  background:
+    radial-gradient(circle at 82% 18%,rgba(255,218,76,.48),transparent 29%),
+    radial-gradient(circle at 8% 90%,rgba(255,239,183,.78),transparent 35%),
+    linear-gradient(115deg,#fff9df 0%,#fffdf5 52%,#fff1b9 100%);
+  overflow:hidden;
+}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;filter:blur(2px)}
+.hero:before{width:220px;height:220px;right:4%;top:-100px;background:rgba(255,210,50,.2);animation:sun-orbit 13s ease-in-out infinite}
+.hero:after{width:130px;height:130px;left:36%;bottom:-80px;background:rgba(255,190,35,.16);animation:sun-orbit 10s ease-in-out infinite reverse}
+.hero h1 em,.hero h1 span{color:#bd8500}
+.hero-circle{background:radial-gradient(circle at 35% 28%,#fff2b5,#ffd94d 58%,#f0b900);box-shadow:0 28px 65px rgba(197,145,0,.22)}
+.hero-product{border:1px solid rgba(255,255,255,.9);background:linear-gradient(145deg,#fffefa,#fff2c4);box-shadow:0 28px 65px rgba(128,91,0,.18)}
+.float-tag{background:#fffdf5;border:1px solid #f3df9b;box-shadow:0 12px 28px rgba(100,77,0,.12)}
+.explore,.featured,.how,.faq{background:#fffdf7}
+.section-head .eyebrow,.eyebrow{color:#a77a00}
+.category-card{background:linear-gradient(145deg,#fffef9,#fff8df);border:1px solid #f0e3b8;box-shadow:0 9px 24px rgba(92,73,13,.055)}
+.category-card:hover{border-color:#efc83e;box-shadow:0 24px 42px rgba(151,111,0,.15)}
+.cat-emoji,.steps article>div,.why-card>span{background:linear-gradient(145deg,#fff1ad,#ffda4c);color:#5c4500}
+.product{border:1px solid #eee5c9;box-shadow:0 9px 25px rgba(70,58,19,.06)}
+.product:hover{border-color:#edc94c;box-shadow:0 26px 48px rgba(139,103,0,.17)}
+.product-art{background:linear-gradient(145deg,#fff5cf,#fffdf5)}
+.price{color:#8a6500}
+.steps article,.why-card{border-color:#eee4c5;box-shadow:0 8px 24px rgba(70,58,19,.06)}
+.why{background:linear-gradient(135deg,#fff6d4,#fffdf7)}
+.trust{background:linear-gradient(135deg,#fff5cd,#fffdf7)}
+.trust-points span{color:#715300;background:#fff0ad}
+.banner{background:radial-gradient(circle at 90% 20%,#ffedaa,transparent 28%),linear-gradient(120deg,#fff8df,#fffdf6);border-color:#f0e4bd}
+.subtile{border-color:#eee3c1}
+.subtile.active{background:#fff1b6;border-color:#e6b91e;box-shadow:inset 0 0 0 1px #e6b91e}
+.detail-art{background:linear-gradient(145deg,#fff2be,#fffdf5);border-color:#eee2bc}
+.empty{background:#fffaf0;border-color:#eadba8}
+.rental-guide,.site-footer{background:#25241d}
+.rental-guide .eyebrow,.site-footer h4{color:#ffdf6b}
+.site-footer a:hover{color:#ffdf6b}
+.close{background:#fff2bd;color:#4e3c00}
+@keyframes sun-orbit{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-18px,16px,0) scale(1.12)}}
+@keyframes sunny-pulse{0%,100%{box-shadow:0 0 0 0 rgba(244,196,48,.0)}50%{box-shadow:0 0 0 11px rgba(244,196,48,.10)}}
+@keyframes card-arrive{0%{opacity:0;transform:translateY(24px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes icon-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-4deg)}}
+@keyframes shine-pass{0%{transform:translateX(-160%) skewX(-18deg)}100%{transform:translateX(260%) skewX(-18deg)}}
+.hero-circle{animation:orb-drift 8s ease-in-out infinite,sunny-pulse 5s ease-in-out infinite}
+.hero-product{animation:product-float 6s ease-in-out infinite}
+.float-tag{animation:tag-float 4.8s ease-in-out infinite}
+.float-tag.tag2{animation-delay:-2.2s}
+.category-card{animation:card-arrive .65s var(--motion-ease) both}
+.category-card:nth-child(2){animation-delay:.07s}.category-card:nth-child(3){animation-delay:.14s}.category-card:nth-child(4){animation-delay:.21s}.category-card:nth-child(5){animation-delay:.28s}.category-card:nth-child(6){animation-delay:.35s}
+.category-card .cat-emoji{transition:transform .4s var(--motion-ease),box-shadow .4s}
+.category-card:hover .cat-emoji{transform:translateY(-5px) rotate(-8deg) scale(1.1);box-shadow:0 12px 20px rgba(180,130,0,.18)}
+.product{animation:card-arrive .6s var(--motion-ease) both}
+.product:nth-child(2){animation-delay:.06s}.product:nth-child(3){animation-delay:.12s}.product:nth-child(4){animation-delay:.18s}
+.primary,.secondary,.details{position:relative;overflow:hidden;transition:transform .25s var(--motion-ease),box-shadow .25s}
+.primary:after,.secondary:after,.details:after{content:"";position:absolute;inset:-20% auto -20% -45%;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg)}
+.primary:hover:after,.secondary:hover:after,.details:hover:after{animation:shine-pass .75s ease}
+.steps article:hover,.why-card:hover{border-color:#edcf61;box-shadow:var(--sun-shadow)}
+.faq details[open]{border-color:#e7c64c;box-shadow:0 10px 26px rgba(150,112,0,.1)}
+.faq summary::marker{color:#b48300}
+:focus-visible{outline-color:#d8a900}
+@media(max-width:760px){
+ .hero:before{right:-80px}
+ .hero-circle{animation:orb-drift 9s ease-in-out infinite}
+ .category-card,.product{animation-duration:.45s}
+}
+@media(hover:none){
+ .primary:after,.secondary:after,.details:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero:before,.hero:after,.hero-circle,.hero-product,.float-tag,.category-card,.product{animation:none!important}
+ .primary:after,.secondary:after,.details:after{display:none}
+}
