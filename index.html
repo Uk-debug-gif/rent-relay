@@ -14,7 +14,8 @@
 <meta property="og:title" content="Utileo — Campus rentals, made simple">
 <meta property="og:description" content="Find useful things shared by students around your campus. Rent for the days you need.">
 <meta name="robots" content="index,follow">
-<link rel="stylesheet" href="styles.css?v=30">
+<script>try{if(localStorage.getItem("utileo-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=31">
 </head>
 <body>
 <div class="ut-boot" id="ut-boot" aria-label="Opening Utileo"><div class="ut-boot__inner"><div class="ut-boot__mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 12v14c0 7 5 12 14 12s14-5 14-12V12h-8v14c0 3-2 5-6 5s-6-2-6-5V12z" fill="#fff"/><circle cx="36" cy="9" r="4" fill="#e6b91e"/></svg></div><div class="ut-boot__word">utileo</div><div class="ut-boot__line"></div></div></div>
@@ -37,6 +38,7 @@
     <div class="header-actions">
       <button class="secondary" id="myRequests" type="button" hidden>My Requests</button>
       <button class="secondary profile-trigger" id="profileTop" type="button" hidden aria-label="Open profile">♙ Profile</button>
+      <button class="secondary theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span></button>
       <button class="secondary" id="listTop" type="button">＋ List an item</button>
       <span class="user-handle" id="userHandle" hidden aria-label="Your Utileo username"></span>
       <button class="primary" id="login" type="button">↗ Log in / Sign up</button>
@@ -185,5 +187,6 @@
 <script src="app.js?v=36" defer></script>
 <script src="responsive.js?v=1" defer></script>
 <script src="offline.js?v=1" defer></script>
+<script src="theme.js?v=1" defer></script>
 </body>
 </html>
