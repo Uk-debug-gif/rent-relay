@@ -1911,3 +1911,32 @@ nav#mainNav a:after{height:2px;bottom:-8px;background:#c99b08}
 .theme-toggle{white-space:nowrap;min-width:108px}
 .theme-toggle span:first-child{font-size:16px;line-height:1}
 @media(max-width:760px){.theme-toggle{min-width:38px;width:38px;height:38px;padding:0!important}.theme-toggle-label{display:none}}
+
+/* ===== Soft light surfaces + selectable animated Aurora theme ===== */
+:root{--bg:#fffdf7}
+body{background:#fffdf7}
+:root[data-theme="aurora"]{color-scheme:light;--navy:#272746;--text:#45445f;--muted:#77758f;--line:#e8e7f2;--brand:#7769dc;--brand-dark:#6557c7;--brand-soft:#f0efff;--violet:#8a7de9;--violet-soft:#f1efff;--orange:#f1b96a;--bg:#f7f7ff}
+:root[data-theme="aurora"] body{background:linear-gradient(135deg,#fbfaff 0%,#f2f6ff 46%,#fff8f0 100%);color:#45445f}
+:root[data-theme="aurora"] body:before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 22%,#dcd9ff88,transparent 38%),radial-gradient(ellipse at 82% 28%,#cceeff88,transparent 34%),radial-gradient(ellipse at 55% 85%,#ffe6d988,transparent 38%);filter:blur(12px);animation:aurora-drift 18s ease-in-out infinite alternate}
+:root[data-theme="aurora"] .topline{background:#37365d;color:#f4f1ff}
+:root[data-theme="aurora"] .site-header{background:#ffffffd9;border-color:#e7e6f1}
+:root[data-theme="aurora"] .primary{background:#7467d5;color:#fff;box-shadow:0 6px 16px #7467d526}
+:root[data-theme="aurora"] .primary:hover{background:#6255c1}
+:root[data-theme="aurora"] .secondary,:root[data-theme="aurora"] .menu-btn{background:#fff;color:#494765;border:1px solid #e5e3f1}
+:root[data-theme="aurora"] .hero,:root[data-theme="aurora"] .banner,:root[data-theme="aurora"] .trust,:root[data-theme="aurora"] .how,:root[data-theme="aurora"] .why,:root[data-theme="aurora"] .faq,:root[data-theme="aurora"] .explore,:root[data-theme="aurora"] #catalog{background:transparent}
+:root[data-theme="aurora"] .hero h1,:root[data-theme="aurora"] .banner h1,:root[data-theme="aurora"] .section-heading h2,:root[data-theme="aurora"] .trust h2,:root[data-theme="aurora"] .faq h2{color:#272746}
+:root[data-theme="aurora"] .hero p,:root[data-theme="aurora"] .banner p,:root[data-theme="aurora"] .section-heading p,:root[data-theme="aurora"] .trust p,:root[data-theme="aurora"] .faq p{color:#77758f}
+:root[data-theme="aurora"] .category-card,:root[data-theme="aurora"] .product-card,:root[data-theme="aurora"] .feature-card,:root[data-theme="aurora"] .step-card,:root[data-theme="aurora"] .why-card,:root[data-theme="aurora"] .faq details,:root[data-theme="aurora"] .account-panel,:root[data-theme="aurora"] .account-tabs,:root[data-theme="aurora"] .detail-info,:root[data-theme="aurora"] .rent-box,:root[data-theme="aurora"] .chat-box,:root[data-theme="aurora"] .booking-card,:root[data-theme="aurora"] .subtile{background:#ffffffd9;border-color:#e8e7f2;box-shadow:0 8px 28px #4e4b8110}
+:root[data-theme="aurora"] .category-card h3,:root[data-theme="aurora"] .product-card h3,:root[data-theme="aurora"] .feature-card h3,:root[data-theme="aurora"] .step-card h3,:root[data-theme="aurora"] .why-card h3,:root[data-theme="aurora"] .detail-info h1,:root[data-theme="aurora"] .account-panel h2{color:#272746}
+:root[data-theme="aurora"] input,:root[data-theme="aurora"] select,:root[data-theme="aurora"] textarea,:root[data-theme="aurora"] .modal{background:#fff;color:#373650;border-color:#e4e3f0}
+:root[data-theme="aurora"] .site-footer,:root[data-theme="aurora"] .rental-guide{background:#343352;color:#f4f2ff}
+:root[data-theme="aurora"] .site-footer h4{color:#dcd8ff}
+:root[data-theme="aurora"] .ut-boot{background:#f7f7ff}
+:root[data-theme="aurora"] .ut-boot__mark{background:#7467d5}
+:root[data-theme="aurora"] .ut-boot__line:after{background:#8b80e8}
+.theme-toggle[data-current-theme="aurora"]{border-color:#c9c4f2;background:#f1efff;color:#5145a5}
+.install-app{white-space:nowrap}
+.install-app[hidden]{display:none!important}
+@keyframes aurora-drift{0%{transform:translate3d(-2%,0,0) rotate(-2deg)}100%{transform:translate3d(2%,1.5%,0) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){:root[data-theme="aurora"] body:before{animation:none}}
+@media(max-width:760px){.install-app{width:38px;height:38px;min-width:38px;padding:0!important;font-size:0!important}.install-app:before{content:"↓";font-size:17px}.theme-toggle{min-width:38px;width:38px;height:38px;padding:0!important}.theme-toggle-label{display:none}}
