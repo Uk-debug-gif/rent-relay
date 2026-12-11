@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Utileo — Campus Rentals",
+  "short_name": "Utileo",
+  "description": "Find and share useful things with students on your campus.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#fffdf5",
+  "theme_color": "#e6b91e",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
