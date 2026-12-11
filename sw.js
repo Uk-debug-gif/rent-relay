@@ -7,6 +7,7 @@ const SHELL = [
   "./app.js?v=36",
   "./responsive.js?v=1",
   "./offline.js?v=1",
+  "./theme.js?v=1",
   "./favicon.svg",
   "./terms.html"
 ];
