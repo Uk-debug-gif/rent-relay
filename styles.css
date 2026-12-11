@@ -1871,3 +1871,43 @@ nav#mainNav a:after{height:2px;bottom:-8px;background:#c99b08}
 @keyframes ut-mark-in{from{opacity:0;transform:translateY(10px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes ut-loading{from{transform:translateX(-8%)}to{transform:translateX(145%)}}
 @media(prefers-reduced-motion:reduce){.ut-boot,.ut-boot__mark,.ut-boot__line:after{animation:none!important;transition:none!important}.ut-boot__line:after{width:100%}}
+
+/* ===== User-selectable dark theme ===== */
+:root[data-theme="dark"]{color-scheme:dark;--navy:#f2f0e8;--text:#e8e7df;--muted:#b4b4a8;--line:#383a32;--brand:#e6b91e;--brand-dark:#d1a817;--brand-soft:#39331e;--violet:#e6b91e;--violet-soft:#39331e;--orange:#f4d66f;--bg:#171916;--ok:#65c99e;--ok-soft:#1f382d}
+:root[data-theme="dark"] body{background:#171916;color:#e8e7df}
+:root[data-theme="dark"] h1,:root[data-theme="dark"] h2,:root[data-theme="dark"] h3,:root[data-theme="dark"] h4,:root[data-theme="dark"] .logo,:root[data-theme="dark"] .price,:root[data-theme="dark"] .big-price{color:#f2f0e8}
+:root[data-theme="dark"] .topline{background:#10120f;color:#e3dcbf}
+:root[data-theme="dark"] .site-header{background:#1d201bec;border-color:#383a32}
+:root[data-theme="dark"] nav#mainNav{color:#c4c4b8}
+:root[data-theme="dark"] nav#mainNav a:hover{color:#f4d66f}
+:root[data-theme="dark"] .menu-btn,:root[data-theme="dark"] .secondary,:root[data-theme="dark"] .theme-toggle{background:#292c25;color:#f0efe7;border:1px solid #44473d;box-shadow:none}
+:root[data-theme="dark"] .primary{background:#e6b91e;color:#211e12;box-shadow:none}
+:root[data-theme="dark"] .primary:hover{background:#f1ca43}
+:root[data-theme="dark"] .hero,:root[data-theme="dark"] .banner,:root[data-theme="dark"] .trust,:root[data-theme="dark"] .how,:root[data-theme="dark"] .why,:root[data-theme="dark"] .faq,:root[data-theme="dark"] .explore,:root[data-theme="dark"] #catalog{background:#171916;color:#e8e7df}
+:root[data-theme="dark"] .hero h1,:root[data-theme="dark"] .banner h1,:root[data-theme="dark"] .section-heading h2,:root[data-theme="dark"] .trust h2,:root[data-theme="dark"] .faq h2{color:#f2f0e8}
+:root[data-theme="dark"] .hero p,:root[data-theme="dark"] .banner p,:root[data-theme="dark"] .section-heading p,:root[data-theme="dark"] .trust p,:root[data-theme="dark"] .faq p{color:#b4b4a8}
+:root[data-theme="dark"] .category-card,:root[data-theme="dark"] .product-card,:root[data-theme="dark"] .feature-card,:root[data-theme="dark"] .step-card,:root[data-theme="dark"] .why-card,:root[data-theme="dark"] .faq details,:root[data-theme="dark"] .account-panel,:root[data-theme="dark"] .account-tabs,:root[data-theme="dark"] .detail-info,:root[data-theme="dark"] .rent-box,:root[data-theme="dark"] .chat-box,:root[data-theme="dark"] .booking-card,:root[data-theme="dark"] .subtile{background:#22251f;color:#e8e7df;border-color:#3b3e35;box-shadow:none}
+:root[data-theme="dark"] .category-card h3,:root[data-theme="dark"] .product-card h3,:root[data-theme="dark"] .feature-card h3,:root[data-theme="dark"] .step-card h3,:root[data-theme="dark"] .why-card h3,:root[data-theme="dark"] .detail-info h1,:root[data-theme="dark"] .account-panel h2{color:#f2f0e8}
+:root[data-theme="dark"] .product-card p,:root[data-theme="dark"] .category-card p,:root[data-theme="dark"] .feature-card p,:root[data-theme="dark"] .step-card p,:root[data-theme="dark"] .why-card p,:root[data-theme="dark"] .account-panel>p,:root[data-theme="dark"] .account-item p{color:#b4b4a8}
+:root[data-theme="dark"] .toolbar,:root[data-theme="dark"] .catalog-controls,:root[data-theme="dark"] .account-item,:root[data-theme="dark"] .detail-grid,:root[data-theme="dark"] .chat-messages{border-color:#3b3e35}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea,:root[data-theme="dark"] .modal{background:#22251f;color:#f2f0e8;border-color:#45483e}
+:root[data-theme="dark"] input::placeholder,:root[data-theme="dark"] textarea::placeholder{color:#9b9d91}
+:root[data-theme="dark"] .modal p,:root[data-theme="dark"] .modal label,:root[data-theme="dark"] .modal .form-hint{color:#c0c1b6}
+:root[data-theme="dark"] .overlay{background:rgba(0,0,0,.72)}
+:root[data-theme="dark"] .modal .close{background:#34372f;color:#f2f0e8}
+:root[data-theme="dark"] .chat-messages{background:#191c17}
+:root[data-theme="dark"] .chat-messages p{background:#292c25;color:#e8e7df;border-color:#44473d}
+:root[data-theme="dark"] .chat-messages p.mine{background:#3a321c;border-color:#62521f}
+:root[data-theme="dark"] .contact-details{background:#38311c;border-color:#5a4b20}
+:root[data-theme="dark"] .empty,:root[data-theme="dark"] .notfound{background:#22251f;color:#b4b4a8;border-color:#45483e}
+:root[data-theme="dark"] .empty b,:root[data-theme="dark"] .notfound h1{color:#f2f0e8}
+:root[data-theme="dark"] .site-footer,:root[data-theme="dark"] .rental-guide{background:#0f110e}
+:root[data-theme="dark"] .ut-boot{background:#171916;color:#f2f0e8}
+:root[data-theme="dark"] .ut-boot__mark{background:#e6b91e}
+:root[data-theme="dark"] .ut-boot__mark svg path{fill:#211e12}
+:root[data-theme="dark"] .ut-boot__line{background:#393b32}
+:root[data-theme="dark"] .ut-network-status{background:#e6b91e;color:#211e12}
+:root[data-theme="dark"] .ut-network-status.is-offline{background:#51401a;color:#fff4ce}
+.theme-toggle{white-space:nowrap;min-width:108px}
+.theme-toggle span:first-child{font-size:16px;line-height:1}
+@media(max-width:760px){.theme-toggle{min-width:38px;width:38px;height:38px;padding:0!important}.theme-toggle-label{display:none}}
