@@ -1,25 +1,29 @@
-/* Utileo theme switcher: remembers the visitor's light/dark choice */
+/* Utileo theme switcher: Light, Dark and animated Aurora */
 (() => {
   const button = document.getElementById("themeToggle");
   if (!button) return;
   const root = document.documentElement;
-  const readTheme = () => root.dataset.theme === "dark" ? "dark" : "light";
-  const paintButton = () => {
-    const dark = readTheme() === "dark";
-    button.setAttribute("aria-pressed", String(dark));
-    button.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-    button.innerHTML = dark
-      ? '<span aria-hidden="true">☀</span><span class="theme-toggle-label">Light mode</span>'
-      : '<span aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span>';
+  const themes = ["light", "dark", "aurora"];
+  const labels = { light: "Light", dark: "Dark", aurora: "Aurora" };
+  const icons = { light: "☼", dark: "☾", aurora: "✦" };
+  const getTheme = () => themes.includes(root.dataset.theme) ? root.dataset.theme : "light";
+  const paint = () => {
+    const theme = getTheme();
+    button.dataset.currentTheme = theme;
+    button.setAttribute("aria-pressed", String(theme !== "light"));
+    button.setAttribute("aria-label", "Current theme: " + labels[theme] + ". Click to switch theme.");
+    button.title = "Theme: " + labels[theme] + " · Click to change";
+    button.innerHTML = '<span class="theme-toggle-icon" aria-hidden="true">' + icons[theme] + '</span><span class="theme-toggle-label">' + labels[theme] + '</span>';
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = dark ? "#171916" : "#e6b91e";
+    if (meta) meta.content = theme === "dark" ? "#171916" : theme === "aurora" ? "#e9eaff" : "#fffdf5";
   };
   button.addEventListener("click", () => {
-    const next = readTheme() === "dark" ? "light" : "dark";
-    if (next === "dark") root.dataset.theme = "dark";
-    else delete root.dataset.theme;
-    try { localStorage.setItem("utileo-theme", next); } catch (e) { /* Theme still works for this visit. */ }
-    paintButton();
+    const current = getTheme();
+    const next = themes[(themes.indexOf(current) + 1) % themes.length];
+    if (next === "light") delete root.dataset.theme;
+    else root.dataset.theme = next;
+    try { localStorage.setItem("utileo-theme", next); } catch (e) { /* Keeps working for this visit. */ }
+    paint();
   });
-  paintButton();
+  paint();
 })();
