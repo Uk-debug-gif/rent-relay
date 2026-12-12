@@ -1,14 +1,14 @@
-const CACHE_NAME = "utileo-shell-v2";
+const CACHE_NAME = "utileo-shell-v3";
 const SCOPE_URL = self.registration.scope;
 const SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=32",
+  "./styles.css?v=33",
   "./app.js?v=36",
   "./responsive.js?v=1",
   "./offline.js?v=1",
   "./theme.js?v=2",
-  "./install.js?v=1",
+  "./install.js?v=2",
   "./manifest.webmanifest",
   "./favicon.svg",
   "./terms.html"
