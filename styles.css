@@ -1939,4 +1939,4 @@ body{background:#fffdf7}
 .install-app[hidden]{display:none!important}
 @keyframes aurora-drift{0%{transform:translate3d(-2%,0,0) rotate(-2deg)}100%{transform:translate3d(2%,1.5%,0) rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){:root[data-theme="aurora"] body:before{animation:none}}
-@media(max-width:760px){.install-app{width:38px;height:38px;min-width:38px;padding:0!important;font-size:0!important}.install-app:before{content:"↓";font-size:17px}.theme-toggle{min-width:38px;width:38px;height:38px;padding:0!important}.theme-toggle-label{display:none}}
+@media(max-width:760px){.install-app{width:auto;height:38px;min-width:0;padding:0 10px!important;font-size:12px!important;font-weight:700;display:inline-flex;align-items:center;gap:5px}.install-app:before{content:"↓";font-size:15px}.theme-toggle{min-width:38px;width:38px;height:38px;padding:0!important}.theme-toggle-label{display:none}}
