@@ -145,11 +145,6 @@ nav#mainNav a:hover{color:var(--brand)}
 .rent-box input,.modal input,.modal select{padding:11px 12px;border:1px solid #ddd2e8;border-radius:10px;background:#fff;width:100%;font-size:14px}
 .rent-box input:focus,.modal input:focus,.modal select:focus{outline:2px solid #c8a9e9;border-color:transparent}
 .rent-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stepper{display:flex;align-items:stretch;border:1px solid #ddd2e8;border-radius:10px;overflow:hidden}
-.stepper input{border:0;border-radius:0;text-align:center;min-width:0;-moz-appearance:textfield}
-.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.stepper button{border:0;background:var(--violet-soft);color:var(--violet);width:42px;font-size:18px;font-weight:700}
-.stepper button:hover{background:#e4d8f8}
 .summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;margin:6px 0 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
 .summary span{display:block;font-weight:700;color:var(--navy)}
 .summary small{color:var(--muted);font-size:12px}
@@ -436,9 +431,6 @@ nav#mainNav a:hover,.crumbs a:hover{color:var(--brand)}
 .detail-art{background:linear-gradient(145deg,#eaf5f1,#fbfdfc 120%);border-color:var(--line)}
 .chip{background:#edf7f3;border-color:#dcece6;color:#244d49}
 .rent-box{border-color:var(--line);box-shadow:0 14px 34px #172b350c}
-.stepper{border-color:#dce8e4}
-.stepper button{background:#eaf5f1;color:#167c70}
-.stepper button:hover{background:#dcefe8}
 .summary{background:#f5f9f7;border-color:var(--line)}
 .note{background:#f7f2e8;color:#75613d}
 .steps article,.why-card{border-color:var(--line);background:linear-gradient(145deg,#fff,#f7faf8);box-shadow:0 8px 26px #172b3508}
@@ -553,9 +545,6 @@ body.modal-open{overflow:hidden}
 
 /* Account dashboard */
 .profile-trigger{white-space:nowrap}.account-wrap{padding-top:42px;padding-bottom:70px}.account-heading{margin-bottom:24px}.account-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px}.account-tabs{display:flex;flex-direction:column;gap:8px}.account-tabs button{text-align:left;border:1px solid var(--line);background:#fff;padding:13px 15px;border-radius:11px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}.account-tabs button.active{background:#eaf5f1;border-color:#9bcabd;color:#126d60}.account-panel{min-height:280px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}.account-panel label{display:block;margin:14px 0;font-weight:700}.account-panel input{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;margin-top:6px;font:inherit}.account-item{padding:14px 0;border-bottom:1px solid var(--line)}.account-item p,.muted{color:var(--muted);font-size:13px}.account-signout{margin-top:20px}.chat-box{margin-top:24px;border:1px solid var(--line);border-radius:14px;padding:16px}.chat-messages{max-height:320px;overflow:auto;display:flex;flex-direction:column;gap:9px}.chat-messages p{max-width:85%;padding:10px 12px;border-radius:12px;background:#f1f5f4}.chat-messages p.mine{align-self:flex-end;background:#dff2eb}.chat-messages small{display:block;font-size:10px;color:var(--muted);margin-top:5px}.chat-box form{display:flex;gap:8px;margin-top:12px}.chat-box form input{flex:1;min-width:0}@media(max-width:700px){.account-layout{grid-template-columns:1fr}.account-tabs{display:grid;grid-template-columns:1fr 1fr}.account-panel{padding:16px}.chat-box form{flex-wrap:wrap}}
-
-/* Availability date controls */
-.detail-info .date-grid{grid-template-columns:1fr 1fr}
 
 
 /* ---------- 3D interaction + motion polish ---------- */
@@ -1884,11 +1873,11 @@ nav#mainNav a:after{height:2px;bottom:-8px;background:#c99b08}
 :root[data-theme="dark"] .primary{background:#e6b91e;color:#211e12;box-shadow:none}
 :root[data-theme="dark"] .primary:hover{background:#f1ca43}
 :root[data-theme="dark"] .hero,:root[data-theme="dark"] .banner,:root[data-theme="dark"] .trust,:root[data-theme="dark"] .how,:root[data-theme="dark"] .why,:root[data-theme="dark"] .faq,:root[data-theme="dark"] .explore,:root[data-theme="dark"] #catalog{background:#171916;color:#e8e7df}
-:root[data-theme="dark"] .hero h1,:root[data-theme="dark"] .banner h1,:root[data-theme="dark"] .section-heading h2,:root[data-theme="dark"] .trust h2,:root[data-theme="dark"] .faq h2{color:#f2f0e8}
-:root[data-theme="dark"] .hero p,:root[data-theme="dark"] .banner p,:root[data-theme="dark"] .section-heading p,:root[data-theme="dark"] .trust p,:root[data-theme="dark"] .faq p{color:#b4b4a8}
-:root[data-theme="dark"] .category-card,:root[data-theme="dark"] .product-card,:root[data-theme="dark"] .feature-card,:root[data-theme="dark"] .step-card,:root[data-theme="dark"] .why-card,:root[data-theme="dark"] .faq details,:root[data-theme="dark"] .account-panel,:root[data-theme="dark"] .account-tabs,:root[data-theme="dark"] .detail-info,:root[data-theme="dark"] .rent-box,:root[data-theme="dark"] .chat-box,:root[data-theme="dark"] .booking-card,:root[data-theme="dark"] .subtile{background:#22251f;color:#e8e7df;border-color:#3b3e35;box-shadow:none}
-:root[data-theme="dark"] .category-card h3,:root[data-theme="dark"] .product-card h3,:root[data-theme="dark"] .feature-card h3,:root[data-theme="dark"] .step-card h3,:root[data-theme="dark"] .why-card h3,:root[data-theme="dark"] .detail-info h1,:root[data-theme="dark"] .account-panel h2{color:#f2f0e8}
-:root[data-theme="dark"] .product-card p,:root[data-theme="dark"] .category-card p,:root[data-theme="dark"] .feature-card p,:root[data-theme="dark"] .step-card p,:root[data-theme="dark"] .why-card p,:root[data-theme="dark"] .account-panel>p,:root[data-theme="dark"] .account-item p{color:#b4b4a8}
+:root[data-theme="dark"] .hero h1,:root[data-theme="dark"] .banner h1,:root[data-theme="dark"] .section-head h2,:root[data-theme="dark"] .trust h2,:root[data-theme="dark"] .faq h2{color:#f2f0e8}
+:root[data-theme="dark"] .hero p,:root[data-theme="dark"] .banner p,:root[data-theme="dark"] .section-head p,:root[data-theme="dark"] .trust p,:root[data-theme="dark"] .faq p{color:#b4b4a8}
+:root[data-theme="dark"] .category-card,:root[data-theme="dark"] .product,:root[data-theme="dark"] .why-card,:root[data-theme="dark"] .steps article,:root[data-theme="dark"] .why-card,:root[data-theme="dark"] .faq details,:root[data-theme="dark"] .account-panel,:root[data-theme="dark"] .account-tabs,:root[data-theme="dark"] .detail-info,:root[data-theme="dark"] .rent-box,:root[data-theme="dark"] .chat-box,:root[data-theme="dark"] .booking-card,:root[data-theme="dark"] .subtile{background:#22251f;color:#e8e7df;border-color:#3b3e35;box-shadow:none}
+:root[data-theme="dark"] .category-card h3,:root[data-theme="dark"] .product h3,:root[data-theme="dark"] .why-card h3,:root[data-theme="dark"] .steps article h3,:root[data-theme="dark"] .why-card h3,:root[data-theme="dark"] .detail-info h1,:root[data-theme="dark"] .account-panel h2{color:#f2f0e8}
+:root[data-theme="dark"] .product p,:root[data-theme="dark"] .category-card p,:root[data-theme="dark"] .why-card p,:root[data-theme="dark"] .steps article p,:root[data-theme="dark"] .why-card p,:root[data-theme="dark"] .account-panel>p,:root[data-theme="dark"] .account-item p{color:#b4b4a8}
 :root[data-theme="dark"] .toolbar,:root[data-theme="dark"] .catalog-controls,:root[data-theme="dark"] .account-item,:root[data-theme="dark"] .detail-grid,:root[data-theme="dark"] .chat-messages{border-color:#3b3e35}
 :root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea,:root[data-theme="dark"] .modal{background:#22251f;color:#f2f0e8;border-color:#45483e}
 :root[data-theme="dark"] input::placeholder,:root[data-theme="dark"] textarea::placeholder{color:#9b9d91}
@@ -1924,10 +1913,10 @@ body{background:#fffdf7}
 :root[data-theme="aurora"] .primary:hover{background:#6255c1}
 :root[data-theme="aurora"] .secondary,:root[data-theme="aurora"] .menu-btn{background:#fff;color:#494765;border:1px solid #e5e3f1}
 :root[data-theme="aurora"] .hero,:root[data-theme="aurora"] .banner,:root[data-theme="aurora"] .trust,:root[data-theme="aurora"] .how,:root[data-theme="aurora"] .why,:root[data-theme="aurora"] .faq,:root[data-theme="aurora"] .explore,:root[data-theme="aurora"] #catalog{background:transparent}
-:root[data-theme="aurora"] .hero h1,:root[data-theme="aurora"] .banner h1,:root[data-theme="aurora"] .section-heading h2,:root[data-theme="aurora"] .trust h2,:root[data-theme="aurora"] .faq h2{color:#272746}
-:root[data-theme="aurora"] .hero p,:root[data-theme="aurora"] .banner p,:root[data-theme="aurora"] .section-heading p,:root[data-theme="aurora"] .trust p,:root[data-theme="aurora"] .faq p{color:#77758f}
-:root[data-theme="aurora"] .category-card,:root[data-theme="aurora"] .product-card,:root[data-theme="aurora"] .feature-card,:root[data-theme="aurora"] .step-card,:root[data-theme="aurora"] .why-card,:root[data-theme="aurora"] .faq details,:root[data-theme="aurora"] .account-panel,:root[data-theme="aurora"] .account-tabs,:root[data-theme="aurora"] .detail-info,:root[data-theme="aurora"] .rent-box,:root[data-theme="aurora"] .chat-box,:root[data-theme="aurora"] .booking-card,:root[data-theme="aurora"] .subtile{background:#ffffffd9;border-color:#e8e7f2;box-shadow:0 8px 28px #4e4b8110}
-:root[data-theme="aurora"] .category-card h3,:root[data-theme="aurora"] .product-card h3,:root[data-theme="aurora"] .feature-card h3,:root[data-theme="aurora"] .step-card h3,:root[data-theme="aurora"] .why-card h3,:root[data-theme="aurora"] .detail-info h1,:root[data-theme="aurora"] .account-panel h2{color:#272746}
+:root[data-theme="aurora"] .hero h1,:root[data-theme="aurora"] .banner h1,:root[data-theme="aurora"] .section-head h2,:root[data-theme="aurora"] .trust h2,:root[data-theme="aurora"] .faq h2{color:#272746}
+:root[data-theme="aurora"] .hero p,:root[data-theme="aurora"] .banner p,:root[data-theme="aurora"] .section-head p,:root[data-theme="aurora"] .trust p,:root[data-theme="aurora"] .faq p{color:#77758f}
+:root[data-theme="aurora"] .category-card,:root[data-theme="aurora"] .product,:root[data-theme="aurora"] .why-card,:root[data-theme="aurora"] .steps article,:root[data-theme="aurora"] .why-card,:root[data-theme="aurora"] .faq details,:root[data-theme="aurora"] .account-panel,:root[data-theme="aurora"] .account-tabs,:root[data-theme="aurora"] .detail-info,:root[data-theme="aurora"] .rent-box,:root[data-theme="aurora"] .chat-box,:root[data-theme="aurora"] .booking-card,:root[data-theme="aurora"] .subtile{background:#ffffffd9;border-color:#e8e7f2;box-shadow:0 8px 28px #4e4b8110}
+:root[data-theme="aurora"] .category-card h3,:root[data-theme="aurora"] .product h3,:root[data-theme="aurora"] .why-card h3,:root[data-theme="aurora"] .steps article h3,:root[data-theme="aurora"] .why-card h3,:root[data-theme="aurora"] .detail-info h1,:root[data-theme="aurora"] .account-panel h2{color:#272746}
 :root[data-theme="aurora"] input,:root[data-theme="aurora"] select,:root[data-theme="aurora"] textarea,:root[data-theme="aurora"] .modal{background:#fff;color:#373650;border-color:#e4e3f0}
 :root[data-theme="aurora"] .site-footer,:root[data-theme="aurora"] .rental-guide{background:#343352;color:#f4f2ff}
 :root[data-theme="aurora"] .site-footer h4{color:#dcd8ff}
@@ -1940,3 +1929,43 @@ body{background:#fffdf7}
 @keyframes aurora-drift{0%{transform:translate3d(-2%,0,0) rotate(-2deg)}100%{transform:translate3d(2%,1.5%,0) rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){:root[data-theme="aurora"] body:before{animation:none}}
 @media(max-width:760px){.install-app{width:auto;height:38px;min-width:0;padding:0 10px!important;font-size:12px!important;font-weight:700;display:inline-flex;align-items:center;gap:5px}.install-app:before{content:"↓";font-size:15px}.theme-toggle{min-width:38px;width:38px;height:38px;padding:0!important}.theme-toggle-label{display:none}}
+
+
+/* ===== Subtle depth: restrained 3D interactions ===== */
+@media (hover:hover) and (pointer:fine) {
+  .category-card,.product,.why-card,.steps article,.subtile {
+    transform: perspective(900px) translateZ(0);
+    transform-style: preserve-3d;
+    transition: transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease, border-color .28s ease;
+    will-change: transform;
+  }
+  .category-card:hover,.product:hover,.why-card:hover,.steps article:hover,.subtile:hover {
+    transform: perspective(900px) translateY(-5px) rotateX(1.1deg) rotateY(-.7deg);
+    box-shadow: 0 18px 34px rgba(35,31,20,.12);
+  }
+  .product-art .emoji,.category-card .cat-emoji,.why-card>span {
+    transition: transform .28s ease;
+    transform: translateZ(14px);
+  }
+  .product:hover .product-art .emoji,.category-card:hover .cat-emoji,.why-card:hover>span {
+    transform: translateZ(22px) scale(1.045);
+  }
+  .primary,.secondary,.menu-btn,.account-tabs button {
+    transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+  }
+  .primary:hover,.secondary:hover,.menu-btn:hover,.account-tabs button:hover {
+    transform: translateY(-2px);
+  }
+}
+.primary:active,.secondary:active,.menu-btn:active,.account-tabs button:active {
+  transform: translateY(1px) scale(.985);
+}
+@media (prefers-reduced-motion:reduce) {
+  .category-card,.product,.why-card,.steps article,.subtile,
+  .primary,.secondary,.menu-btn,.account-tabs button,
+  .product-art .emoji,.category-card .cat-emoji,.why-card>span {
+    transition:none!important;
+    transform:none!important;
+    will-change:auto;
+  }
+}
