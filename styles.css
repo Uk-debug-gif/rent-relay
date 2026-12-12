@@ -1931,41 +1931,50 @@ body{background:#fffdf7}
 @media(max-width:760px){.install-app{width:auto;height:38px;min-width:0;padding:0 10px!important;font-size:12px!important;font-weight:700;display:inline-flex;align-items:center;gap:5px}.install-app:before{content:"↓";font-size:15px}.theme-toggle{min-width:38px;width:38px;height:38px;padding:0!important}.theme-toggle-label{display:none}}
 
 
-/* ===== Subtle depth: restrained 3D interactions ===== */
+/* ===== Noticeable 3D depth: lifted cards, perspective and layered shadows ===== */
 @media (hover:hover) and (pointer:fine) {
   .category-card,.product,.why-card,.steps article,.subtile {
-    transform: perspective(900px) translateZ(0);
-    transform-style: preserve-3d;
-    transition: transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease, border-color .28s ease;
-    will-change: transform;
+    position:relative;
+    transform:perspective(1100px) translateZ(0);
+    transform-style:preserve-3d;
+    backface-visibility:hidden;
+    transition:transform .34s cubic-bezier(.2,.75,.25,1),box-shadow .34s ease,border-color .25s ease;
+    will-change:transform;
   }
   .category-card:hover,.product:hover,.why-card:hover,.steps article:hover,.subtile:hover {
-    transform: perspective(900px) translateY(-5px) rotateX(1.1deg) rotateY(-.7deg);
-    box-shadow: 0 18px 34px rgba(35,31,20,.12);
+    transform:perspective(1100px) translateY(-10px) rotateX(3.2deg) rotateY(-2.2deg) scale(1.012);
+    box-shadow:0 5px 10px rgba(35,31,20,.05),0 16px 28px rgba(35,31,20,.10),0 30px 48px rgba(35,31,20,.13);
+    border-color:rgba(210,170,35,.42);
+  }
+  .product-art,.category-card .cat-emoji,.why-card>span {
+    transform-style:preserve-3d;
   }
   .product-art .emoji,.category-card .cat-emoji,.why-card>span {
-    transition: transform .28s ease;
-    transform: translateZ(14px);
+    display:inline-block;
+    transition:transform .34s cubic-bezier(.2,.75,.25,1),filter .34s ease;
+    transform:translateZ(24px);
+    filter:drop-shadow(0 7px 5px rgba(35,31,20,.12));
   }
   .product:hover .product-art .emoji,.category-card:hover .cat-emoji,.why-card:hover>span {
-    transform: translateZ(22px) scale(1.045);
+    transform:translateZ(42px) scale(1.09) rotate(-2deg);
+    filter:drop-shadow(0 13px 8px rgba(35,31,20,.18));
   }
   .primary,.secondary,.menu-btn,.account-tabs button {
-    transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+    transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease;
   }
   .primary:hover,.secondary:hover,.menu-btn:hover,.account-tabs button:hover {
-    transform: translateY(-2px);
+    transform:translateY(-3px);
+    box-shadow:0 7px 0 rgba(35,31,20,.09),0 12px 22px rgba(35,31,20,.12);
   }
 }
 .primary:active,.secondary:active,.menu-btn:active,.account-tabs button:active {
-  transform: translateY(1px) scale(.985);
+  transform:translateY(2px) scale(.985);
+  box-shadow:0 2px 0 rgba(35,31,20,.08);
 }
-@media (prefers-reduced-motion:reduce) {
+@media(prefers-reduced-motion:reduce) {
   .category-card,.product,.why-card,.steps article,.subtile,
   .primary,.secondary,.menu-btn,.account-tabs button,
   .product-art .emoji,.category-card .cat-emoji,.why-card>span {
-    transition:none!important;
-    transform:none!important;
-    will-change:auto;
+    transition:none!important;transform:none!important;will-change:auto;
   }
 }
